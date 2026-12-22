@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قطة الرحلة</title><meta name="description" content="متابعة مساهمات الرفقاء في تكاليف الرحلة"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="قطة الرحلة"><meta name="theme-color" content="#a94626">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fcf9f7;--card:#fff;--soft:#f6efeb;--ink:#241b18;--mut:#55443e;--line:#e3d3ca;--tint:#fbe3da;--acc:#a94626;--on:#fff;--sh:0 1px 3px rgba(60,30,20,.16)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141211;--card:#201d1c;--soft:#2b2625;--ink:#ede3df;--mut:#d3c4be;--line:#4a403c;--tint:#5a2a1a;--acc:#ffb59c;--on:#561f0b;--sh:none}}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:520px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 0;display:grid;gap:14px}main>*{min-width:0}
+h1{font-size:1.625rem;line-height:1.3}h1+p,.m{color:var(--mut)}.m{font-size:.875rem}.c{text-align:center}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:16px}
+.btn,.gh{min-height:48px;border-radius:99px;padding:0 20px;cursor:pointer;font-weight:700;border:0;background:var(--acc);color:var(--on);width:100%}.gh{background:var(--tint);color:var(--ink)}
+.cx{display:block;width:100%;max-width:440px;margin:0 auto 6px;aspect-ratio:85.6/53.98;perspective:1200px;container-type:inline-size;cursor:pointer;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.cin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.cx.on .cin{transform:rotateY(180deg)}
+.cf{position:absolute;inset:0;border-radius:3.8cqw;overflow:hidden;color:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 10px 24px rgba(60,30,20,.35)}.cf>svg{position:absolute;inset:0;width:100%;height:100%}
+.front .cc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:4.5cqw 5cqw;background:linear-gradient(rgba(60,30,10,.5),rgba(40,18,10,.12) 30%,rgba(40,18,10,.34) 55%,rgba(40,18,10,.8));text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row.end{align-items:flex-end}.cc small{display:block;font-size:max(12px,3.3cqw);line-height:1.4}.row b{font-size:max(12px,4cqw)}.l{text-align:end}
+.amt strong{display:block;font-size:10cqw;line-height:1.2}.amt i{font-style:normal;font-size:4.2cqw}.amt em{display:block;font-style:normal;font-weight:700;color:#ffe39a;font-size:max(12px,4cqw)}
+.chp{flex:none;width:13cqw;height:9.6cqw;border-radius:2cqw;background:linear-gradient(90deg,transparent 32%,#9a7b2f 32% 34%,transparent 34% 66%,#9a7b2f 66% 68%,transparent 68%),linear-gradient(transparent 48%,#9a7b2f 48% 52%,transparent 52%),linear-gradient(135deg,#f7dc8c,#c9a043)}
+.back{transform:rotateY(180deg);background:linear-gradient(150deg,#683b2c,#3a1e14);padding:4cqw 5cqw;display:flex;flex-direction:column;justify-content:space-between}
+.back table{width:100%;border-collapse:collapse;font-size:max(12px,3.7cqw);line-height:1.3}.back th,.back td{text-align:start;padding:1.3cqw 0}.back thead th{font-weight:400;color:#c9ebe9}.back tbody tr{border-top:1px solid rgba(255,255,255,.2)}.back.many th,.back.many td{padding:.35cqw 0}.back p{display:flex;justify-content:space-between;font-weight:700;font-size:max(12px,3.4cqw)}
+.kd{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px}
+.kg{display:block;width:100%;max-width:300px;margin:0 auto;direction:ltr}.kin{fill:var(--tint);stroke:var(--tint);stroke-width:14;stroke-linejoin:round}.kbg,.kfg{fill:none;stroke-width:16;stroke-linecap:round}.kbg{stroke:var(--soft)}.kfg{animation:f .9s ease-out}@keyframes f{from{stroke-dasharray:0 200}}
+.kg text{text-anchor:middle;fill:var(--ink);direction:rtl}.kp{font-size:36px;font-weight:700}.ks{font-size:14px;fill:var(--mut)!important}.msg{font-weight:700;text-align:center;font-size:1.125rem}
+.pp{display:grid;gap:10px}.pp>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pp b{overflow-wrap:anywhere}.pp i{grid-column:1/-1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.pp u{display:block;height:100%;border-radius:8px}.pp small{grid-column:1/-1;color:var(--mut);font-size:.875rem}
+h2{font-size:1.0625rem;margin-bottom:10px}label{display:block;font-size:.875rem;color:var(--mut)}input,select{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:1rem}
+form{display:grid;gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+summary{min-height:32px;cursor:pointer;font-weight:700;color:var(--acc);display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"＋"}[open]>summary::after{content:"－"}details>form,details>div{margin-top:12px;display:grid;gap:12px}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:end}.fr button{height:48px;border:1px solid var(--line);background:none;border-radius:12px;cursor:pointer}
+.seg{display:flex;gap:6px;justify-content:center}.seg button{min-height:48px;padding:0 18px;border:0;border-radius:99px;background:var(--soft);cursor:pointer}.seg [aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
+#bar{background:#fef3d6;color:#33240a;border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px;text-align:center;z-index:5}
+@media(prefers-reduced-motion:reduce){.cin,.kfg{transition:none;animation:none}}
+</style></head><body><main>
+<header><h1>قطة <span id="ttl"></span></h1><p id="when"></p></header>
+<div id="bar" role="status" hidden><p>على هذا الجهاز نسخة أحدث من نسخة الرابط الذي فتحته.</p><div class="two"><button class="btn" id="kb">أبقِ نسختي</button><button class="gh" id="ub">اعتمد الرابط</button></div></div>
+<div><button type="button" class="cx" id="cx" aria-label="اقلب البطاقة لرؤية رصيد كل رفيق" style="border:0;background:none;text-align:start"></button><p class="m c">اضغط البطاقة لقلبها</p></div>
+<div class="card" id="kv"></div>
+<div class="card"><h2>الرفقاء</h2><div class="pp" id="pp"></div></div>
+<form class="card" id="pay"><h2 style="margin:0">أضف دفعة</h2><div class="two"><label>الرفيق<select id="pw"></select></label><label>المبلغ (ر.س)<input id="pa" type="number" inputmode="numeric" min="1" max="10000000" required></label></div><button class="btn">أضف الدفعة</button></form>
+<div class="card" style="display:grid;gap:10px"><h2 style="margin:0">أرسلها للرفقاء</h2><p class="m">الرابط يحمل الأرقام الحالية. بعد كل تعديل أرسل الرابط الجديد.</p><button class="btn" id="share">شارك الرابط المحدّث</button><button class="gh" id="copy">انسخ الرابط</button><input id="ln" readonly hidden dir="ltr" aria-label="الرابط"></div>
+<details class="card" id="sd"><summary>إعداد الرحلة والرفقاء</summary><form id="set"><label>اسم الرحلة<input name="title" maxlength="40" required></label><div class="two"><label>موعد السفر<input name="date" type="date"></label><label>حصة الرفيق (ر.س)<input name="target" type="number" inputmode="numeric" min="0" max="10000000"></label></div><div class="two"><label>رمز عملة الوجهة<input name="sym" maxlength="4"></label><label>كم يساوي الريال منها<input name="rate" type="number" inputmode="decimal" min="0" step="any"></label></div><div id="fl" style="display:grid;gap:10px"></div><button type="button" class="gh" id="addf">＋ أضف رفيقاً</button><button class="btn">احفظ</button></form></details>
+<details class="card"><summary>افتح بيانات من رابط</summary><form id="imp"><label>الصق الرابط الذي وصلك<input id="il" dir="ltr" required></label><button class="gh">افتحها</button></form></details>
+<div class="seg" role="group" aria-label="عملة العرض"><button type="button" data-cur="SAR">ريال سعودي</button><button type="button" data-cur="USD">دولار</button></div><p class="m c" id="rates"></p><p class="m c" id="stamp"></p>
+</main><div id="toast" role="status" hidden></div>
+<script>const CARDART=(()=>{let w='';for(let i=0;i<46;i++){const y=128+(i*37%82),x=(i*89%330),l=14+(i*13%34),c=['#7f9fb5','#5d7f99','#b9c4c4','#4f6f8c'][i%4];w+=`<path d="M${x} ${y}h${l}" stroke="${c}" stroke-width="${2+i%3}" stroke-linecap="round" opacity=".75"/>`}
+ let r='';for(let i=0;i<10;i++)r+=`<path d="M${82-i%3*5} ${132+i*7}h${20-i+i%2*8}" stroke="#f0873c" stroke-width="3" stroke-linecap="round" opacity="${.95-i*.07}"/>`;
+ return `<svg viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ksky" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset=".35" stop-color="#d8b9a0"/><stop offset=".6" stop-color="#88a4b8"/><stop offset="1" stop-color="#47657f"/></linearGradient></defs><rect width="340" height="214" fill="url(#ksky)"/>
+ <path d="M0 22q80-12 150 2t190-8M20 44q90 10 170-4t150 6" stroke="#f2cd96" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>
+ <circle cx="92" cy="82" r="15" fill="#e8622c"/><path d="M0 126q40-34 78-12 30-30 66-4 44-40 92-8 52-30 104 2v24H0z" fill="#6c8aa3" opacity=".75"/>
+ <path d="M272 112V74m-14 12h28m-24-8h20m-17-7h14M255 112l4-14h26l4 14z" stroke="#476079" stroke-width="3" fill="#476079" opacity=".8"/>${w}${r}
+ <g fill="#4d2e24"><path d="M150 160h58l-9 12h-40z"/><path d="M178 158V104q30 20 28 52zM174 158v-42q-24 18-24 40z" opacity=".9"/></g></svg>`})();
+
+"use strict";
+const $=q=>document.querySelector(q),KC=['#db7b5b','#34a853','#e69d38','#4c8fd6','#8e6bd1','#00897b'],USD=3.75,KEY='qatta-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),amt=v=>{v=Math.round(+v);return v>0?Math.min(1e7,v):0},LTR=s=>'\u2066'+s+'\u2069';
+const BLANK={title:'رحلتنا',date:'',target:0,sym:'¥',rate:1.77,f:[['الرفيق الأول',0],['الرفيق الثاني',0],['الرفيق الثالث',0]],at:0};
+function clean(o){if(!o||typeof o!=='object'||!Array.isArray(o.f))return null;const f=o.f.filter(Array.isArray).slice(0,6).map(x=>[String(x[0]??'').trim().slice(0,24)||'رفيق',amt(x[1])]);if(f.length<2)return null;
+ const at=+o.at,r=+o.rate;return{title:String(o.title??'').trim().slice(0,40)||'رحلتنا',date:/^\d{4}-\d\d-\d\d$/.test(o.date)&&!isNaN(Date.parse(o.date))?o.date:'',target:amt(o.target),sym:String(o.sym??'').trim().slice(0,4),rate:r>0&&r<1e6?r:0,f,at:at>0&&at<Date.now()+864e5?at:0}}
+const enc=o=>{let s='';new TextEncoder().encode(JSON.stringify(o)).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const dec=t=>{try{const m=String(t).match(/#q=([\w-]+)/);if(!m)return null;return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))))}catch{return null}};
+const local=()=>{try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
+let S=BLANK,flip=false,cur='SAR',other=null,tm;
+const link=()=>location.href.split('#')[0]+'#q='+enc(S);
+const toast=m=>{const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,4000)};
+function keep(){let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}try{history.replaceState(null,'',S.at?'#q='+enc(S):location.pathname+location.search)}catch{}return ok}
+function use(o,m){S=o;other=null;keep();draw();fill();if(m)toast(m)}
+function commit(ch,m){const o=structuredClone(S);ch(o);const c=clean(o);c.at=Date.now();S=c;const ok=keep();draw();fill();toast(ok?m:'تم التعديل، لكن المتصفح لم يحفظه. انسخ الرابط لتحتفظ به.')}
+const unit=()=>cur==='SAR'?'ر.س':'$',n0=v=>Math.round(v).toLocaleString('en-US'),money=v=>n0(cur==='SAR'?v:v/USD),alt=v=>S.sym&&S.rate?LTR(`≈ ${esc(S.sym)}${n0(v*S.rate)}`):'';
+function draw(){
+ const f=S.f,n=f.length,T=S.target,goal=T*n,got=f.reduce((a,x)=>a+x[1],0),cnt=f.reduce((a,x)=>a+Math.min(x[1],T),0),pct=goal?Math.floor(cnt/goal*100):0,left=Math.max(0,goal-cnt),part=i=>T?Math.min(1,f[i][1]/T):0;
+ document.title='قطة '+S.title;$('#ttl').textContent=S.title;
+ const days=S.date?Math.round((Date.parse(S.date)-Date.parse(new Date().toLocaleDateString('en-CA')))/864e5):null;
+ $('#when').textContent=days===null?'لم يُحدد موعد السفر':days>0?`${LTR(S.date)} · باقٍ ${days} يوماً`:days===0?'السفر اليوم':`${LTR(S.date)} · مضى الموعد`;
+ $('#cx').classList.toggle('on',flip);$('#cx').setAttribute('aria-pressed',flip);
+ $('#cx').innerHTML=`<span class="cin" style="display:block"><span class="cf front" aria-hidden="${flip}">${CARDART}<span class="cc"><span class="row"><b>بطاقة الرحلة · ${esc(S.title)}</b></span>
+ <span class="row"><span class="amt"><small>${T?'إجمالي مبلغ الرحلة':'المجموع حتى الآن'}</small><strong>${money(T?goal:got)} <i>${unit()}</i></strong><em>${alt(T?goal:got)}</em></span><i class="chp"></i></span>
+ <span class="row end"><span><small>المجموع في القطة</small><b>${money(got)} ${unit()}${T?' · '+LTR(pct+'%'):''}</b></span><span class="l"><small>موعد السفر</small><b>${S.date?LTR(S.date):'لم يُحدد'}</b></span></span></span></span>
+ <span class="cf back${n>4?' many':''}" aria-hidden="${!flip}"><table><thead><tr><th>الرفيق</th><th>دفع (${unit()})</th><th>الباقي</th></tr></thead><tbody>${f.map((x,i)=>`<tr><th><span class="kd" style="background:${KC[i]}"></span>${esc(x[0])}</th><td>${money(x[1])}</td><td>${!T?'—':x[1]>=T?'✓ مكتمل':money(T-x[1])}</td></tr>`).join('')}</tbody></table><p><span>المجموع ${money(got)} ${unit()}</span><span>${T?'الحصة '+money(T):'الحصة لم تُحدد'}</span></p></span></span>`;
+ /* شكل هندسي: ضلع لكل رفيق (رفيقان: عمودان متوازيان) */
+ const cy=n===3?150:125,R=n===3?128:108,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[150+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const side=i=>{if(n===2)return i?'M270 215V35':'M30 215V35';const a=pt(i,R),b=pt(i+1,R),g=.045;return`M${a[0]+(b[0]-a[0])*g} ${a[1]+(b[1]-a[1])*g}L${b[0]-(b[0]-a[0])*g} ${b[1]-(b[1]-a[1])*g}`};
+ const poly=n===2?'60 45 240 45 240 205 60 205':f.map((_,i)=>pt(i,R-26).join(' ')).join(' ');
+ const msg=!T?'حددوا حصة كل رفيق لتبدأ القطة':pct>=100?'اكتملت القطة! 🎉':pct>=75?'اقتربتم من الهدف 🔥':pct>=50?'تجاوزتم النصف 👏':pct>0?'بداية موفقة، واصلوا ✈️':'أول مساهمة تفتح الطريق';
+ const mo=days>0?Math.ceil(days/30):0;
+ $('#kv').innerHTML=`<svg class="kg" viewBox="0 0 300 ${n===3?230:250}" role="img" aria-label="اكتمال القطة ${pct}%"><polygon class="kin" points="${poly}"/>${f.map((x,i)=>`<path class="kbg" d="${side(i)}"/>${part(i)?`<path class="kfg" d="${side(i)}" pathLength="100" stroke="${KC[i]}" stroke-dasharray="${part(i)*100} 200"/>`:''}`).join('')}<text class="kp" x="150" y="${n===3?150:123}">${LTR(pct+'%')}</text><text class="ks" x="150" y="${n===3?178:153}">${T?`${money(cnt)} من ${money(goal)} ${unit()}`:'لم يُحدد الهدف'}</text></svg><p class="msg">${msg}</p>${T&&left?`<p class="m c">الباقي ${money(left)} ${unit()} ${alt(left)&&'· '+alt(left)}</p>`:''}${T&&left&&mo?`<p class="m c">للوصول قبل السفر: نحو ${money(left/n/mo)} ${unit()} شهرياً لكل رفيق في المتوسط.</p>`:''}${T&&got>cnt?`<p class="m c">دفعات زائدة عن الحصة: ${money(got-cnt)} ${unit()}</p>`:''}`;
+ $('#pp').innerHTML=f.map((x,i)=>`<div><b><span class="kd" style="background:${KC[i]}"></span>${esc(x[0])}</b><b>${money(x[1])} ${unit()}</b><i><u style="width:${part(i)*100}%;background:${KC[i]}"></u></i><small>${!T?'الحصة لم تُحدد':x[1]>=T?'✓ اكتملت حصته':`${LTR(Math.floor(part(i)*100)+'%')} · باقٍ ${money(T-x[1])} ${unit()}`}</small></div>`).join('');
+ document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===cur));
+ $('#rates').textContent=`3.75 ريال للدولار${S.sym&&S.rate?`. تقريبي: 1 ر.س ≈ ${LTR(S.rate+' '+S.sym)}، ويُعدّل من الإعدادات`:''}.`;
+ $('#bar').hidden=!other;$('#stamp').textContent=S.at?'آخر تعديل: '+new Date(S.at).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'لم تُدخل بيانات بعد. ابدأ من «إعداد الرحلة والرفقاء».'}
+const frow=(x,i)=>`<div class="fr"><label>الاسم<input name="n" maxlength="24" required value="${esc(x[0])}"></label><label>دفع (ر.س)<input name="p" type="number" inputmode="numeric" min="0" max="10000000" value="${x[1]||''}"></label><button type="button" data-rm aria-label="حذف ${esc(x[0])}">✕</button></div>`;
+function fill(){$('#pw').innerHTML=S.f.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('');const s=$('#set').elements;for(const k of['title','date','sym'])s[k].value=S[k];s.target.value=S.target||'';s.rate.value=S.rate||'';$('#fl').innerHTML=S.f.map(frow).join('')}
+$('#cx').onclick=()=>{flip=!flip;const c=$('#cx');c.classList.toggle('on',flip);c.setAttribute('aria-pressed',flip);c.querySelectorAll('.cf').forEach((e,i)=>e.setAttribute('aria-hidden',(i===1)!==flip))};
+document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{cur=b.dataset.cur;draw()});
+$('#pay').onsubmit=e=>{e.preventDefault();const i=+$('#pw').value,v=amt($('#pa').value);if(!v)return;const nm=S.f[i][0];commit(o=>o.f[i][1]+=v,`أُضيفت ${n0(v)} ر.س إلى ${nm}. أرسل الرابط المحدّث للرفقاء.`);$('#pa').value='';$('#pw').value=i};
+$('#fl').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if($('#fl').children.length<3){toast('أقل عدد رفيقان.');return}b.parentElement.remove()};
+$('#addf').onclick=()=>{if($('#fl').children.length>5){toast('أقصى عدد ستة رفقاء.');return}$('#fl').insertAdjacentHTML('beforeend',frow(['',0]));$('#fl').lastElementChild.querySelector('input').focus()};
+$('#set').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p=d.getAll('p');commit(o=>{for(const k of['title','date','target','sym','rate'])o[k]=d.get(k);o.f=d.getAll('n').map((n,i)=>[n,p[i]])},'تم الحفظ');$('#sd').open=false;scrollTo(0,0)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('نُسخ الرابط')}catch{$('#ln').value=t;$('#ln').hidden=false;$('#ln').select();toast('انسخ الرابط من الحقل')}};
+$('#share').onclick=async()=>{const u=link();if(navigator.share){try{await navigator.share({title:'قطة '+S.title,url:u});return}catch(e){if(e.name==='AbortError')return}}copy(u)};
+$('#copy').onclick=()=>copy(link());
+$('#imp').onsubmit=e=>{e.preventDefault();const o=dec($('#il').value);if(!o){toast('هذا الرابط لا يحوي بيانات قطة.');return}$('#il').value='';use(o,'فُتحت بيانات الرابط')};
+$('#ub').onclick=()=>use(other,'اعتُمدت نسخة الرابط');$('#kb').onclick=()=>{other=null;keep();draw()};
+function boot(){const h=dec(location.hash),l=local();if(h&&l&&l.at>h.at){S=l;other=h}else{S=h||l||BLANK;if(h)keep()}draw();fill();if(!S.at)$('#sd').open=true}
+onhashchange=boot;boot();
+</script></body></html>
