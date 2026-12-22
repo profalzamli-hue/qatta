@@ -6,10 +6,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fcf9f7;--card:#fff;--soft:#f6efeb;--ink:#241b18;--mut:#55443e;--line:#e3d3ca;--tint:#fbe3da;--acc:#a94626;--on:#fff;--sh:0 1px 3px rgba(60,30,20,.16)}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141211;--card:#201d1c;--soft:#2b2625;--ink:#ede3df;--mut:#d3c4be;--line:#4a403c;--tint:#5a2a1a;--acc:#ffb59c;--on:#561f0b;--sh:none}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141211;--card:#201d1c;--soft:#2b2625;--ink:#ede3df;--mut:#d3c4be;--line:#4a403c;--tint:#5a2a1a;--acc:#ffb59c;--on:#561f0b;--sh:0 0 transparent}}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
 body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:520px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 0;display:grid;gap:14px}main>*{min-width:0}
 h1{font-size:1.625rem;line-height:1.3}h1+p,.m{color:var(--mut)}.m{font-size:.875rem}.c{text-align:center}
 .card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:16px}
@@ -23,49 +23,50 @@ h1{font-size:1.625rem;line-height:1.3}h1+p,.m{color:var(--mut)}.m{font-size:.875
 .chp{flex:none;width:13cqw;height:9.6cqw;border-radius:2cqw;background:linear-gradient(90deg,transparent 32%,#9a7b2f 32% 34%,transparent 34% 66%,#9a7b2f 66% 68%,transparent 68%),linear-gradient(transparent 48%,#9a7b2f 48% 52%,transparent 52%),linear-gradient(135deg,#f7dc8c,#c9a043)}
 .back{transform:rotateY(180deg);background:linear-gradient(150deg,#683b2c,#3a1e14);padding:4cqw 5cqw;display:flex;flex-direction:column;justify-content:space-between}
 .back table{width:100%;border-collapse:collapse;font-size:max(12px,3.7cqw);line-height:1.3}.back th,.back td{text-align:start;padding:1.3cqw 0}.back thead th{font-weight:400;color:#c9ebe9}.back tbody tr{border-top:1px solid rgba(255,255,255,.2)}.back.many th,.back.many td{padding:.35cqw 0}.back p{display:flex;justify-content:space-between;font-weight:700;font-size:max(12px,3.4cqw)}
-.kd{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:6px}
 .kg{display:block;width:100%;max-width:300px;margin:0 auto;direction:ltr}.kin{fill:var(--tint);stroke:var(--tint);stroke-width:14;stroke-linejoin:round}.kbg,.kfg{fill:none;stroke-width:16;stroke-linecap:round}.kbg{stroke:var(--soft)}.kfg{animation:f .9s ease-out}@keyframes f{from{stroke-dasharray:0 200}}
-.kg text{text-anchor:middle;fill:var(--ink);direction:rtl}.kp{font-size:36px;font-weight:700}.ks{font-size:14px;fill:var(--mut)!important}.msg{font-weight:700;text-align:center;font-size:1.125rem}
-.pp{display:grid;gap:10px}.pp>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pp b{overflow-wrap:anywhere}.pp i{grid-column:1/-1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.pp u{display:block;height:100%;border-radius:8px}.pp small{grid-column:1/-1;color:var(--mut);font-size:.875rem}
-h2{font-size:1.0625rem;margin-bottom:10px}label{display:block;font-size:.875rem;color:var(--mut)}input,select{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:1rem}
+.kg text{text-anchor:middle;fill:var(--ink);direction:rtl}.kp{font-size:36px;font-weight:700}.ks{font-size:14px;fill:var(--mut)!important}
+.pp{display:grid}.pp b{overflow-wrap:anywhere}.pp small{color:var(--mut);font-size:.9375rem}
+h2{font-size:1.0625rem;margin-bottom:10px}label{display:block;font-size:.875rem;color:var(--mut)}input,select,textarea{display:block;width:100%;min-height:48px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);font-size:1rem}textarea{padding:12px;resize:none}
 form{display:grid;gap:12px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-summary{min-height:32px;cursor:pointer;font-weight:700;color:var(--acc);display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"＋"}[open]>summary::after{content:"－"}details>form,details>div{margin-top:12px;display:grid;gap:12px}
+details.card{padding:8px 16px}details.card[open]{padding-bottom:16px}summary{min-height:48px;cursor:pointer;font-weight:700;color:var(--acc);display:flex;align-items:center;justify-content:space-between;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"＋"}[open]>summary::after{content:"－"}details>form,details>div{margin-top:8px;display:grid;gap:12px}
 .fr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;gap:8px;align-items:end}.fr button{height:48px;border:1px solid var(--line);background:none;border-radius:12px;cursor:pointer}
 .seg{display:flex;gap:6px;justify-content:center}.seg button{min-height:48px;padding:0 18px;border:0;border-radius:99px;background:var(--soft);cursor:pointer}.seg [aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
-#bar{background:#fef3d6;color:#33240a;border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+#df{white-space:pre-line;font-size:.9375rem}#bar p:first-child{font-weight:700}#bar{background:#fef3d6;color:#33240a;border-radius:16px;padding:12px 14px;display:grid;gap:8px}
 #toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline:16px;max-width:420px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px;text-align:center;z-index:5}
 @media(prefers-reduced-motion:reduce){.cin,.kfg{transition:none;animation:none}}
 
 body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}h1{font-size:1.375rem}header p{font-size:.9375rem}
-.av{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:1.25rem;line-height:1;font-family:system-ui,sans-serif;direction:ltr}.av.s{width:1.7em;height:1.7em;font-size:.8em;margin-inline-end:.5em;vertical-align:middle}
-#nx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;box-shadow:0 0 0 2px var(--acc),var(--sh)}#nx .av{width:60px;height:60px;font-size:1.75rem;grid-row:span 2}#nx h2{font-size:1.375rem;line-height:1.35;margin:0}#nx small{color:var(--mut);font-size:.875rem}#nx p{grid-column:2;color:var(--mut);font-size:.9375rem}#nx .btn{grid-column:1/-1;margin-top:10px;min-height:54px;font-size:1.0625rem}
+.av{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:700;font-size:1.25rem;line-height:1;font-family:system-ui,sans-serif;direction:ltr}.av.s{width:1.6em;height:1.6em;font-size:max(12px,.8em);margin-left:.5em;vertical-align:middle}
+#nx{display:grid;gap:2px;padding:18px 16px 16px;box-shadow:0 0 0 2px var(--acc),var(--sh)}#nx small{color:var(--mut);font-size:.875rem}#nx h2{font-size:1.625rem;line-height:1.35;margin:0;overflow-wrap:anywhere}#nx p{color:var(--mut)}#nx .btn{margin-top:12px;min-height:54px;font-size:1.0625rem}
+.q4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}.q4 i{height:8px;border-radius:8px;background:var(--soft);overflow:hidden}.q4 u{display:block;height:100%;border-radius:8px;background:var(--acc)}
+a.btn,a.gh{display:grid;place-items:center;text-align:center;text-decoration:none}.tx{min-height:48px;width:100%;border:0;background:none;cursor:pointer;font-weight:700;color:var(--acc)}
 .k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.k3 div{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:10px 4px;text-align:center}.k3 b{display:block;font-size:1.375rem;line-height:1.35}.k3 span{font-size:.8125rem;color:var(--mut)}
-#al{display:flex;align-items:center;gap:8px;background:#fef3d6;color:#33240a;border-radius:16px;padding:6px 14px 6px 6px;font-weight:700;font-size:.9375rem}#al span{flex:1}#al button{width:48px;height:48px;border:0;background:none;cursor:pointer;color:inherit}
-.pp{gap:2px}.pp>button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--soft);padding:12px 0;cursor:pointer}.pp>button:first-child{border:0}.pp .av{grid-row:span 3}.pp i{grid-column:2/-1}.pp small{grid-column:2/-1}
+#al{display:flex;align-items:center;gap:8px;background:#fef3d6;color:#33240a;border-radius:16px;padding:0;padding-inline-start:14px;font-weight:700;font-size:.9375rem}#al.ok{background:var(--tint);color:var(--ink)}#al span{flex:1;padding-block:6px}#al button{width:48px;height:48px;border:0;background:none;cursor:pointer;color:inherit}
+.ph{flex-wrap:wrap;gap:0 10px;margin-bottom:4px}.ph h2{margin:0}.pp>button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-top:1px solid var(--soft);padding:12px 0;cursor:pointer}.pp>button:first-child{border:0}
+@media(max-width:359px){.pp>button{grid-template-columns:44px minmax(0,1fr);gap:0 12px}.pp .av{grid-row:span 2}.pp small{grid-column:2}}
 .gl{font:700 17px system-ui,sans-serif;fill:#fff!important;dominant-baseline:central;direction:ltr!important}
 #fab{position:fixed;z-index:3;bottom:calc(16px + env(safe-area-inset-bottom));inset-inline:0;margin:auto;width:max-content;min-height:56px;padding:0 28px;box-shadow:0 8px 24px rgba(60,30,20,.4);font-size:1.0625rem;transition:transform .25s,opacity .25s}#fab.off{transform:translateY(90px);opacity:0;visibility:hidden}
-#toast{bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px}#toast button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:99px;background:none;cursor:pointer;font-weight:700}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;gap:10px}#toast button{min-height:48px;padding:0 14px;border:1px solid currentColor;border-radius:99px;background:none;cursor:pointer;font-weight:700}
 dialog{border:0;border-radius:28px 28px 0 0;margin:auto auto 0;width:100%;max-width:520px;padding:20px 16px calc(20px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(20,10,5,.55)}
-.wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0}.wh label{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px;border:2px solid var(--line);border-radius:16px;color:var(--ink);cursor:pointer;text-align:center}.wh input{position:absolute;opacity:0;inset:0;height:100%;margin:0}.wh label:has(:checked){border-color:var(--acc);background:var(--tint)}.wh label:has(:focus-visible){outline:3px solid var(--acc)}
-.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qk button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}#pa{font-size:1.5rem;font-weight:700;min-height:58px;text-align:center}
-.fr{grid-template-columns:42px minmax(0,1.3fr) minmax(0,1fr) 44px;gap:6px}.fr input{padding:0 7px;font-size:.9375rem}.fr input[type=number]{appearance:textfield;-moz-appearance:textfield}.fr input::-webkit-inner-spin-button{display:none}
-.sd2 .gh{margin-top:0}
+#wl{display:block;font-size:.875rem;color:var(--mut);margin-bottom:4px}#pe{font-weight:700;color:var(--acc)}.wh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0}.wh label{position:relative;display:grid;justify-items:center;gap:4px;padding:10px 4px;border:2px solid var(--line);border-radius:16px;color:var(--ink);cursor:pointer;text-align:center}.wh input{position:absolute;opacity:0;inset:0;height:100%;margin:0}.wh label:has(:checked){border-color:var(--acc);background:var(--tint)}.wh label:has(:focus-visible){outline:3px solid var(--acc)}
+.qk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qk button{min-height:56px;line-height:1.35;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}.qk small{display:block;font-size:.8125rem;color:var(--mut)}.qk :disabled{opacity:.5;cursor:default}#pa{font-size:1.5rem;font-weight:700;min-height:58px;text-align:center}
+.fr{grid-template-columns:48px minmax(0,1.3fr) minmax(0,1fr) 48px;gap:5px}.fr input{padding:0 7px;font-size:.9375rem}.fr input[type=number]{appearance:textfield;-moz-appearance:textfield}.fr input::-webkit-inner-spin-button{display:none}
 @media(prefers-reduced-motion:reduce){#fab{transition:none}}
 </style></head><body><main>
 <header><h1>قطة <span id="ttl"></span></h1><p class="m" id="when"></p></header>
-<div id="bar" role="status" hidden><p>على هذا الجهاز نسخة أحدث من نسخة الرابط الذي فتحته.</p><div class="two"><button class="btn" id="kb">أبقِ نسختي</button><button class="gh" id="ub">اعتمد الرابط</button></div></div>
-<div id="al" role="status" hidden><span></span><button type="button" aria-label="إخفاء التنبيه اليوم">✕</button></div>
+<div id="bar" role="status" hidden><p id="bt"></p><p id="df"></p><div class="two"><button class="btn" id="kb">أبقِ نسختي</button><button class="gh" id="ub">اعتمد الرابط</button></div></div>
 <section class="card" id="nx" aria-label="الخطوة التالية"></section>
 <div class="k3" id="k3"></div>
+<div id="al" role="status" hidden><span></span><button type="button" aria-label="إخفاء التنبيه اليوم">✕</button></div>
 <div class="card" id="kv"></div>
-<div class="card"><h2 style="margin:0">الرفقاء</h2><div class="pp" id="pp"></div></div>
+<div class="card"><div class="row ph"><h2>الرفقاء</h2><p class="m" id="lp" hidden></p></div><div class="pp" id="pp"></div></div>
 <div><button type="button" class="cx" id="cx" aria-label="اقلب البطاقة لرؤية رصيد كل رفيق" style="border:0;background:none;text-align:start"></button><p class="m c">اضغط البطاقة لقلبها</p></div>
-<div class="two"><button class="gh" id="share">شارك الرابط</button><button class="gh" id="copy">انسخ الرابط</button></div><input id="ln" readonly hidden dir="ltr" aria-label="الرابط">
-<details class="card" id="sd"><summary>إعداد الرحلة والرفقاء</summary><form id="set"><label>اسم الرحلة<input name="title" maxlength="40" required></label><div class="two"><label>بداية الجمع<input name="from" type="date"></label><label>موعد السفر<input name="date" type="date"></label></div><label>حصة الرفيق (ر.س)<input name="target" type="number" inputmode="numeric" min="0" max="10000000"></label><div class="two"><label>رمز عملة الوجهة<input name="sym" maxlength="4"></label><label>كم يساوي الريال منها<input name="rate" type="number" inputmode="decimal" min="0" step="any"></label></div><div id="fl" style="display:grid;gap:10px"></div><button type="button" class="gh" id="addf">＋ أضف رفيقاً</button><button class="btn">احفظ</button></form></details>
-<details class="card"><summary>افتح بيانات من رابط</summary><form id="imp"><label>الصق الرابط الذي وصلك<input id="il" dir="ltr" required></label><button class="gh">افتحها</button></form></details>
+<div><a class="gh" id="wa" data-wa target="_blank" rel="noopener">أرسل إلى مجموعة الواتساب</a><button type="button" class="tx" id="share">شارك بطريقة أخرى</button></div><input id="ln" readonly hidden dir="ltr" aria-label="الرابط">
+<details class="card" id="sd"><summary>إعداد الرحلة والرفقاء</summary><form id="set"><label>اسم الرحلة<input name="title" maxlength="40" required></label><div class="two"><label>بداية الجمع<input name="from" type="date"></label><label>موعد السفر<input name="date" type="date"></label></div><label>حصة الرفيق (ر.س)<input name="target" type="number" inputmode="numeric" min="0" max="10000000"></label><div class="two"><label>رمز عملة الوجهة<input name="sym" maxlength="4"></label><label>كم يساوي الريال منها<input name="rate" type="number" inputmode="decimal" min="0" step="any"></label></div><div id="fl" style="display:grid;gap:10px"></div><button type="button" class="gh" id="addf">＋ أضف رفيقًا</button><button class="btn">احفظ</button></form></details>
+<details class="card"><summary>افتح رابطًا وصلك</summary><form id="imp"><label>الصق الرابط أو الرسالة كاملة<textarea id="il" rows="2" dir="auto" required></textarea></label><button class="gh">افتح</button></form></details>
 <div class="seg" role="group" aria-label="عملة العرض"><button type="button" data-cur="SAR">ريال سعودي</button><button type="button" data-cur="USD">دولار</button></div><p class="m c" id="rates"></p><p class="m c" id="stamp"></p>
 </main><button type="button" class="btn off" id="fab">＋ سجّل دفعة</button>
-<dialog id="pd" aria-labelledby="pt"><form id="pay"><div class="row"><h2 id="pt" style="margin:0">سجّل دفعة</h2><button type="button" id="px" aria-label="إغلاق" style="width:48px;height:48px;border:0;background:none;cursor:pointer">✕</button></div><fieldset class="wh" id="wh" aria-label="من دفع؟"></fieldset><label>المبلغ (ر.س)<input id="pa" type="number" inputmode="numeric" min="1" max="10000000" required></label><div class="qk"><button type="button" data-v="500">500</button><button type="button" data-v="1000">1,000</button><button type="button" id="qr"></button></div><button class="btn">أضف الدفعة</button></form></dialog><div id="toast" role="status" hidden></div>
+<dialog id="pd" aria-labelledby="pt"><form id="pay" novalidate><div class="row"><h2 id="pt" style="margin:0">سجّل دفعة</h2><button type="button" id="px" aria-label="إغلاق" style="width:48px;height:48px;border:0;background:none;cursor:pointer">✕</button></div><div><span id="wl">من دفع؟</span><div class="wh" id="wh" role="radiogroup" aria-labelledby="wl"></div></div><label>المبلغ (ر.س)<input id="pa" type="number" inputmode="numeric" min="1" max="10000000" required></label><div class="qk"><button type="button" id="qm" data-k="m"></button><button type="button" id="qr" data-k="r"></button><button type="button" data-v="1000">1,000</button></div><p id="pe" role="alert" hidden></p><button class="btn">أضف الدفعة</button></form></dialog><div id="toast" role="status" hidden></div>
 <script>const CARDART=(()=>{let w='';for(let i=0;i<46;i++){const y=128+(i*37%82),x=(i*89%330),l=14+(i*13%34),c=['#7f9fb5','#5d7f99','#b9c4c4','#4f6f8c'][i%4];w+=`<path d="M${x} ${y}h${l}" stroke="${c}" stroke-width="${2+i%3}" stroke-linecap="round" opacity=".75"/>`}
  let r='';for(let i=0;i<10;i++)r+=`<path d="M${82-i%3*5} ${132+i*7}h${20-i+i%2*8}" stroke="#f0873c" stroke-width="3" stroke-linecap="round" opacity="${.95-i*.07}"/>`;
  return `<svg viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ksky" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset=".35" stop-color="#d8b9a0"/><stop offset=".6" stop-color="#88a4b8"/><stop offset="1" stop-color="#47657f"/></linearGradient></defs><rect width="340" height="214" fill="url(#ksky)"/>
@@ -80,74 +81,114 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),amt=v=>{v
 /* الأرقام من «رحلة الأصدقاء» (23 ديسمبر 2026). أي تعديل لاحق على الجهاز يتقدم عليها */
 const SEED={title:'الصين',date:'2027-05-26',from:'2026-11-28',target:10000,sym:'¥',rate:1.77,f:[['عبد الرحمن',3000,'M'],['أحمد',2500,'Z'],['سعيد',0,'S']],at:1797979060225};
 function clean(o){if(!o||typeof o!=='object'||!Array.isArray(o.f))return null;const f=o.f.filter(Array.isArray).slice(0,6).map(x=>[String(x[0]??'').trim().slice(0,24)||'رفيق',amt(x[1]),[...String(x[2]??'').trim()].slice(0,2).join('').toUpperCase()||[...String(x[0]??'ر').trim()][0]||'ر']);if(f.length<2)return null;
- const at=+o.at,r=+o.rate,dt=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))?d:'';return{from:dt(o.from),title:String(o.title??'').trim().slice(0,40)||'رحلتنا',date:dt(o.date),target:amt(o.target),sym:String(o.sym??'').trim().slice(0,4),rate:r>0&&r<1e6?r:0,f,at:at>0&&at<Date.now()+864e5?at:0}}
+ const at=+o.at,r=+o.rate,dt=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))?d:'';const z={from:dt(o.from),title:String(o.title??'').trim().slice(0,40)||'رحلتنا',date:dt(o.date),target:amt(o.target),sym:String(o.sym??'').trim().slice(0,4),rate:r>0&&r<1e6?r:0,f,at:at>0&&at<Date.now()+864e5?at:0};
+ /* آخر دفعة [ترتيب الرفيق، المبلغ، الوقت]، وتغيب من الروابط القديمة */
+ const q=Array.isArray(o.last)?o.last:[],i=q[0],v=amt(q[1]),t=+q[2];if(Number.isInteger(i)&&f[i]&&v&&v<=f[i][1]&&t>0&&t<Date.now()+864e5)z.last=[i,v,t];return z}
 const enc=o=>{let s='';new TextEncoder().encode(JSON.stringify(o)).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=t=>{try{const m=String(t).match(/#q=([\w-]+)/);if(!m)return null;return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))))}catch{return null}};
 const local=()=>{try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch{return null}};
-let S=SEED,flip=false,sent=0,vis=true,cur='SAR',other=null,tm;
+let S=SEED,flip=false,sent=0,cur='SAR',other=null,tm;
 const link=()=>location.href.split('#')[0]+'#q='+enc(S);
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-const toast=(m,undo)=>{const e=$('#toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent='تراجع';b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,undo?8000:4000)};
+const toast=(m,undo,lbl='تراجع')=>{const e=$('#toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=lbl;b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,undo?8000:4000)};
 const AV=(i,c='')=>`<span class="av ${c}" style="background:${KC[i]}" aria-hidden="true">${esc(S.f[i][2])}</span>`,today=()=>Date.parse(new Date().toLocaleDateString('en-CA')),markSent=()=>{sent=S.at;put('qatta-sent',S.at);draw()};
 function keep(){let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{ok=false}try{history.replaceState(null,'',S.at?'#q='+enc(S):location.pathname+location.search)}catch{}return ok}
-function use(o,m){S=o;other=null;keep();draw();fill();if(m)toast(m)}
-function commit(ch,m,undo){const was=S;const o=structuredClone(S);ch(o);const c=clean(o);c.at=Date.now();S=c;put('qatta-mine',c.at);const ok=keep();draw();fill();toast(ok?m:'تم التعديل، لكن المتصفح لم يحفظه. انسخ الرابط لتحتفظ به.',ok&&undo?()=>{S=was;S.at=was.at;keep();draw();fill()}:0)}
+const full=o=>JSON.stringify([o.title,o.date,o.from,o.target,o.sym,o.rate,o.f]),unsent=o=>o.at>SEED.at&&o.at!==sent&&+get('qatta-mine')===o.at;
+/* ما دفعه الرفيق نفسه في النسخة الأخرى، بالاسم ثم بالترتيب */
+const paid=(o,x,i)=>(o.f.find(y=>y[0]===x[0])||o.f[i]||[0,0])[1];
+/* هل يضيع باعتماد h شيء مسجل في هذا الجهاز؟ */
+const loses=(h,l)=>l.at>SEED.at&&(unsent(l)?full(h)!==full(l):l.f.some((x,i)=>paid(h,x,i)<x[1]));
+function show(o){S=o;other=null;keep();draw();fill()}
+function use(o,m){const was=S;show(o);toast(m,()=>show(was))}
+function commit(ch,m,undo){const was=S,mine=get('qatta-mine'),o=structuredClone(S);at=Math.max(Date.now(),S.at+1);ch(o,at);const c=clean(o);if(full(c)===full(S)){toast('لا تغيير');return}
+ c.at=at;S=c;put('qatta-mine',c.at);const ok=keep();draw();fill();
+ /* التراجع بعد المشاركة تعديل جديد يحتاج إلى مشاركة، وقبلها عودة تامة */
+ toast(ok?m:'تم التعديل، لكن المتصفح لم يحفظه. أرسل الرابط لتحتفظ به.',ok&&undo?()=>{const at=sent===c.at?Math.max(Date.now(),c.at+1):was.at;S={...was,at};put('qatta-mine',at===was.at?mine||0:at);keep();draw();fill()}:0)}
+const months=()=>{const d=S.date?Math.round((Date.parse(S.date)-today())/864e5):0;return d>0?Math.ceil(d/30):0},rem=i=>Math.max(0,S.target-S.f[i][1]),dayw=d=>{const k=d%100;return k>2&&k<11?'أيام':k>10?'يومًا':'يوم'};
+/* المحطات للمجموعة كلها: الربع فالنصف فثلاثة الأرباع فالاكتمال. المحتسب ما كان ضمن الحصص */
+const MS=['ربع الطريق','نصف الطريق','ثلاثة أرباع الطريق','اكتمال القطة'],goalOf=()=>S.target*S.f.length,counted=(L)=>S.f.reduce((a,x,i)=>a+Math.min(x[1]-(L&&L[0]===i?L[1]:0),S.target),0),
+ stage=c=>Math.min(4,Math.floor(c*4/goalOf()+1e-9)),
+ next=()=>{const c=counted(),k=stage(c),at=Math.ceil(goalOf()*(k+1)/4);return{k,at,name:MS[k],left:at-c}},
+ /* محطة بلغتها الدفعة الأخيرة نفسها */
+ reached=()=>{const L=S.last;if(!S.target||!L||L[2]!==S.at)return'';const k=stage(counted());return k>0&&k<4&&k>stage(counted(L))?MS[k-1]:''};
 const unit=()=>cur==='SAR'?'ر.س':'$',n0=v=>Math.round(v).toLocaleString('en-US'),money=v=>n0(cur==='SAR'?v:v/USD),alt=v=>S.sym&&S.rate?LTR(`≈ ${esc(S.sym)}${n0(v*S.rate)}`):'';
 function draw(){
  const f=S.f,n=f.length,T=S.target,goal=T*n,got=f.reduce((a,x)=>a+x[1],0),cnt=f.reduce((a,x)=>a+Math.min(x[1],T),0),pct=goal?Math.floor(cnt/goal*100):0,left=Math.max(0,goal-cnt),part=i=>T?Math.min(1,f[i][1]/T):0;
  document.title='قطة '+S.title;$('#ttl').textContent=S.title;
- const days=S.date?Math.round((Date.parse(S.date)-today())/864e5):null,mo=days>0?Math.ceil(days/30):0;
+ const days=S.date?Math.round((Date.parse(S.date)-today())/864e5):null,mo=months();
  $('#when').textContent=S.date?'السفر '+new Date(S.date+'T12:00').toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'لم يُحدد موعد السفر';
  /* الخطوة التالية: بؤرة واحدة وزر واحد */
- const w=f.reduce((m,x,i)=>T-x[1]>T-f[m][1]?i:m,0),wl=T-f[w][1],dirty=S.at>SEED.at&&S.at!==sent&&+get('qatta-mine')===S.at;let N;
- if(!T)N=['⚙️','حددوا حصة كل رفيق','بها تظهر النسبة وما بقي على كل واحد','افتح الإعداد','set'];
- else if(dirty)N=['📤','أبلغ الرفقاء بالتعديل','لن يروا الأرقام الجديدة إلا من الرابط المحدّث','شارك الرابط المحدّث','share'];
- else if(!left)N=['🎉','اكتملت القطة','سدد كل رفيق حصته كاملة','شارك الخبر','share'];
- else N=[AV(w),f[w][1]?`الأبعد عن حصته: ${esc(f[w][0])}`:`${esc(f[w][0])} لم يبدأ بعد`,`باقٍ عليه ${money(wl)} ${unit()}${mo?`، نحو ${money(wl/mo)} شهرياً حتى السفر`:''}`,`سجّل دفعة ${esc(f[w][0])}`,'pay'];
- $('#nx').innerHTML=`${N[0].startsWith('<')?N[0]:`<span class="av" style="background:var(--tint)" aria-hidden="true">${N[0]}</span>`}<div><small>الخطوة التالية</small><h2>${N[1]}</h2></div><p>${N[2]}</p><button type="button" class="btn" data-act="${N[4]}" data-w="${w}">${N[3]}</button>`;
- seeNext();
- $('#k3').innerHTML=[[T?LTR(pct+'%'):'—','من القطة'],[T?money(left):'—',`الباقي (${unit()})`],[days===null?'—':days>=0?days:'✓',days===null?'الموعد لم يُحدد':days>0?'يوماً على السفر':days===0?'السفر اليوم':'مضى الموعد']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
- /* تنبيه واحد عند الحاجة فقط */
- let A='';if(T&&left&&days!==null){const st=S.from?Date.parse(S.from):0,all=Date.parse(S.date)-st,exp=st&&all>0?Math.min(1,Math.max(0,(today()-st)/all))*goal:0;
-  A=days<0?'مضى موعد السفر والقطة لم تكتمل':days<=30?`اقترب السفر، والباقي ${money(left)} ${unit()}`:exp-cnt>goal*.03?`القطة متأخرة عن الخطة بنحو ${money(exp-cnt)} ${unit()}`:''}
- const ak=new Date().toDateString()+(days<0?'a':days<=30?'b':'c');$('#al').hidden=!A||get('qatta-al')===ak;$('#al').dataset.k=ak;$('#al span').textContent='⏳ '+A;
+ const go=T&&left?next():null,hit=reached(),send=['أرسل إلى مجموعة الواتساب','wa'];let N;
+ if(!T)N=['','حددوا حصة كل رفيق','بها تظهر النسبة والمحطة القادمة','افتح الإعداد','set'];
+ else if(!left)N=['','اكتملت القطة 🎉','بلغتم المبلغ كاملًا معًا',...send];
+ else if(unsent(S))N=['تعديل لم يُرسل',hit?`بلغتم ${hit} 🎉`:'أبلغ المجموعة بالجديد','تصلهم الأرقام مع الرابط الجديد',...send];
+ else N=['محطتكم القادمة',go.name,`باقٍ ${money(go.left)} ${unit()} لتبلغوا ${money(go.at)}`,'سجّل دفعة','pay'];
+ const wa='https://wa.me/?text='+encodeURIComponent(new TextDecoder().decode(new TextEncoder().encode(note()+'\n'+link())));$('#wa').href=wa;
+ $('#nx').innerHTML=`${N[0]?`<small>${N[0]}</small>`:''}<h2>${N[1]}</h2><p>${N[2]}</p>${N[4]==='pay'?`<div class="q4" aria-hidden="true">${MS.map((_,k)=>`<i><u style="width:${Math.min(1,Math.max(0,cnt*4/goal-k))*100}%"></u></i>`).join('')}</div>`:''}${N[4]==='wa'?`<a class="btn" data-wa target="_blank" rel="noopener" href="${wa}">${N[3]}</a>`:`<button type="button" class="btn" data-act="${N[4]}">${N[3]}</button>`}`;
+ $('#nx').hidden=!!other;seeNext();
+ $('#k3').innerHTML=[[T?LTR(pct+'%'):'—','من القطة'],[T?money(left):'—',`الباقي (${unit()})`],[days===null?'—':days>=0?days:'✓',days===null?'الموعد لم يُحدد':days>0?dayw(days)+' للسفر':days===0?'السفر اليوم':'مضى الموعد']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ /* تنبيه واحد عند الحاجة فقط: موعد، أو تأخر عن الخطة، أو تقدم عليها */
+ let A='',good=false;if(T&&left&&days!==null){const st=S.from?Date.parse(S.from):0,all=Date.parse(S.date)-st,exp=st&&all>0?Math.min(1,Math.max(0,(today()-st)/all))*goal:0;
+  A=days<0?'مضى موعد السفر والقطة لم تكتمل':days<=30?`اقترب السفر، والباقي ${money(left)} ${unit()}`:exp-cnt>goal*.03?`متأخرون عن الخطة بنحو ${money(exp-cnt)} ${unit()}`:st&&(good=cnt-exp>goal*.03)?`متقدمون على الخطة بنحو ${money(cnt-exp)} ${unit()}`:''}
+ const ak=new Date().toDateString()+(days<0?'a':days<=30?'b':good?'d':'c');$('#al').hidden=!A||get('qatta-al')===ak;$('#al').dataset.k=ak;$('#al').classList.toggle('ok',good);$('#al span').textContent=(good?'🌿 ':'⏳ ')+A;
  $('#cx').classList.toggle('on',flip);$('#cx').setAttribute('aria-pressed',flip);
  $('#cx').innerHTML=`<span class="cin" style="display:block"><span class="cf front" aria-hidden="${flip}">${CARDART}<span class="cc"><span class="row"><b>بطاقة الرحلة · ${esc(S.title)}</b></span>
  <span class="row"><span class="amt"><small>${T?'إجمالي مبلغ الرحلة':'المجموع حتى الآن'}</small><strong>${money(T?goal:got)} <i>${unit()}</i></strong><em>${alt(T?goal:got)}</em></span><i class="chp"></i></span>
  <span class="row end"><span><small>المجموع في القطة</small><b>${money(got)} ${unit()}${T?' · '+LTR(pct+'%'):''}</b></span><span class="l"><small>موعد السفر</small><b>${S.date?LTR(S.date):'لم يُحدد'}</b></span></span></span></span>
- <span class="cf back${n>4?' many':''}" aria-hidden="${!flip}"><table><thead><tr><th>الرفيق</th><th>دفع (${unit()})</th><th>الباقي</th></tr></thead><tbody>${f.map((x,i)=>`<tr><th>${AV(i,'s')}${esc(x[0])}</th><td>${money(x[1])}</td><td>${!T?'—':x[1]>=T?'✓ مكتمل':money(T-x[1])}</td></tr>`).join('')}</tbody></table><p><span>المجموع ${money(got)} ${unit()}</span><span>${T?'الحصة '+money(T):'الحصة لم تُحدد'}</span></p></span></span>`;
+ <span class="cf back${n>4?' many':''}" aria-hidden="${!flip}"><table><thead><tr><th>الرفيق</th><th>دفع (${unit()})</th><th>الباقي</th></tr></thead><tbody>${f.map((x,i)=>`<tr><th>${AV(i,'s')}${esc(x[0])}</th><td>${x[1]?money(x[1]):'—'}</td><td>${!T?'—':x[1]>=T?'✓ مكتمل':money(T-x[1])}</td></tr>`).join('')}</tbody></table><p><span>المجموع ${money(got)} ${unit()}</span><span>${T?'الحصة '+money(T):'الحصة لم تُحدد'}</span></p></span></span>`;
  /* شكل هندسي: ضلع لكل رفيق (رفيقان: عمودان متوازيان) */
  const cy=n===3?150:125,R=n===3?128:108,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[150+r*Math.cos(a),cy+r*Math.sin(a)]};
  const side=i=>{if(n===2)return i?'M270 215V35':'M30 215V35';const a=pt(i,R),b=pt(i+1,R),g=.045;return`M${a[0]+(b[0]-a[0])*g} ${a[1]+(b[1]-a[1])*g}L${b[0]-(b[0]-a[0])*g} ${b[1]-(b[1]-a[1])*g}`};
  const poly=n===2?'60 45 240 45 240 205 60 205':f.map((_,i)=>pt(i,R-26).join(' ')).join(' ');
  const lp=i=>n===2?[i?270:30,215]:pt(i,R);
  $('#kv').innerHTML=`<svg class="kg" viewBox="0 0 300 ${n===3?240:250}" role="img" aria-label="جُمع ${money(got)} ${T?'من '+money(goal):''} ${unit()}"><polygon class="kin" points="${poly}"/>${f.map((x,i)=>`<path class="kbg" d="${side(i)}"/>${part(i)?`<path class="kfg" d="${side(i)}" pathLength="100" stroke="${KC[i]}" stroke-dasharray="${part(i)*100} 200"/>`:''}`).join('')}${f.map((x,i)=>{const p=lp(i);return`<circle cx="${p[0]}" cy="${p[1]}" r="19" fill="${KC[i]}" stroke="var(--card)" stroke-width="3"/><text class="gl" x="${p[0]}" y="${p[1]+1}">${esc(x[2])}</text>`}).join('')}<text class="kp" style="font-size:32px" x="150" y="${n===3?148:121}">${money(got)}</text><text class="ks" x="150" y="${n===3?174:150}">${T?`من ${money(goal)} ${unit()}`:unit()}</text></svg><p class="m c">${T?'كل ضلع حصة رفيق، يبدأ من رمزه':'لم تُحدد الحصة بعد'}${got>cnt&&T?`<br>دفعات زائدة عن الحصة: ${money(got-cnt)} ${unit()}`:''}</p>`;
- $('#pp').innerHTML=f.map((x,i)=>`<button type="button" data-act="pay" data-w="${i}" aria-label="${esc(x[0])}، دفع ${money(x[1])} ${unit()}. سجّل دفعة">${AV(i)}<b>${esc(x[0])}</b><b>${!T?money(x[1])+' '+unit():x[1]>=T?'✓ مكتمل':'باقٍ '+money(T-x[1])}</b><i><u style="width:${part(i)*100}%;background:${KC[i]}"></u></i><small>دفع ${money(x[1])}${T?` من ${money(T)}`:''} ${unit()}</small></button>`).join('');
+ $('#pp').innerHTML=f.map((x,i)=>{const t=!T?(x[1]?`${money(x[1])} ${unit()}`:''):!x[1]?`حصته ${money(T)} ${unit()}`:x[1]>=T?'✓ اكتملت حصته':`${money(x[1])} من ${money(T)} ${unit()}`;return`<button type="button" data-act="pay" data-w="${i}" aria-label="${esc(x[0])}${t?'، '+t:''}. سجّل دفعة">${AV(i)}<b>${esc(x[0])}</b><small>${t}</small></button>`}).join('');
+ const L=S.last;$('#lp').hidden=!L;$('#lp').textContent=L?`آخر دفعة: ${f[L[0]][0]} ${money(L[1])} ${unit()}، ${new Date(L[2]).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long'})}`:'';
  document.querySelectorAll('[data-cur]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cur===cur));
- $('#rates').textContent=`3.75 ريال للدولار${S.sym&&S.rate?`. تقريبي: 1 ر.س ≈ ${LTR(S.rate+' '+S.sym)}، ويُعدّل من الإعدادات`:''}.`;
- $('#bar').hidden=!other;$('#stamp').textContent=S.at?'آخر تعديل: '+new Date(S.at).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'}):'لم تُدخل بيانات بعد. ابدأ من «إعداد الرحلة والرفقاء».'}
-const frow=(x,i)=>`<div class="fr"><label>الرمز<input name="l" maxlength="2" required dir="ltr" style="padding:0;text-align:center" value="${esc(x[2])}"></label><label>الاسم<input name="n" maxlength="24" required value="${esc(x[0])}"></label><label>دفع (ر.س)<input name="p" type="number" inputmode="numeric" min="0" max="10000000" value="${x[1]||''}"></label><button type="button" data-rm aria-label="حذف ${esc(x[0])}">✕</button></div>`;
+ $('#rates').textContent=`3.75 ريال للدولار${S.sym&&S.rate?`، و1 ر.س ≈ ${LTR(S.rate+' '+S.sym)}`:''}`;
+ $('#bar').hidden=!other;if(other){const D=f.map((x,i)=>[x[0],x[1],paid(other,x,i)]).filter(x=>x[1]!==x[2]),more=D.some(x=>x[1]>x[2]);
+  $('#bt').textContent=other.at<=S.at?'نسختك أحدث من الرابط.':unsent(S)?`لديك ${more?'دفعة لم تشاركها':'تعديل لم تشاركه'}، والرابط أحدث.`:'الرابط أحدث، وتنقصه دفعة مسجلة عندك.';
+  $('#df').textContent=D.length?D.map(x=>`${x[0]}: ${money(x[1])} عندك، ${money(x[2])} في الرابط`).join('\n'):'الاختلاف في إعداد الرحلة.'}
+ $('#stamp').textContent=S.at?'آخر تعديل: '+new Date(S.at).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'}):''}
+const frow=(x,i)=>`<div class="fr" data-i="${i}"><label>الرمز<input name="l" maxlength="2" required dir="ltr" style="padding:0;text-align:center" value="${esc(x[2])}"></label><label>الاسم<input name="n" maxlength="24" required value="${esc(x[0])}"></label><label>دفع (ر.س)<input name="p" type="number" inputmode="numeric" min="0" max="10000000" value="${x[1]||''}"></label><button type="button" data-rm aria-label="حذف ${esc(x[0])}">✕</button></div>`;
 function fill(){const s=$('#set').elements;for(const k of['title','date','from','sym'])s[k].value=S[k];s.target.value=S.target||'';s.rate.value=S.rate||'';$('#fl').innerHTML=S.f.map(frow).join('')}
-/* زر الإضافة الثابت يظهر حين يغيب زر الخطوة التالية */
-function seeNext(){const b=$('#nx .btn');if(!b)return;const r=b.getBoundingClientRect();$('#fab').classList.toggle('off',$('#sd').open||b.dataset.act==='pay'&&r.bottom>0&&r.top<innerHeight)}
+/* زر أساسي واحد في الشاشة: الثابت يظهر حين يغيب زر الخطوة التالية */
+function seeNext(){const b=$('#nx .btn');if(!b)return;const r=b.getBoundingClientRect();$('#fab').classList.toggle('off',!!other||$('#sd').open||r.bottom>0&&r.top<innerHeight)}
 addEventListener('scroll',seeNext,{passive:true});addEventListener('resize',seeNext);$('#sd').addEventListener('toggle',seeNext);
-function openPay(i){$('#wh').innerHTML=S.f.map((x,k)=>`<label><input type="radio" name="w" value="${k}"${k===i?' checked':''}>${AV(k)}<span>${esc(x[0])}</span></label>`).join('');$('#pa').value='';rest();$('#pd').showModal();$('#pa').focus()}
-const who=()=>+$('#wh :checked').value,rest=()=>{const l=Math.max(0,S.target-S.f[who()][1]);$('#qr').hidden=!l;$('#qr').dataset.v=l;$('#qr').textContent='كل الباقي'};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='pay')openPay(+b.dataset.w||0);else if(a==='share')share();else{$('#sd').open=true;$('#sd').scrollIntoView();$('#set').elements.target.focus()}});
-$('#wh').onchange=rest;$('.qk').onclick=e=>{const b=e.target.closest('button');if(b)$('#pa').value=b.dataset.v};$('#px').onclick=()=>$('#pd').close();$('#pd').onclick=e=>{if(e.target===$('#pd'))$('#pd').close()};
+let pick='';
+function openPay(i){$('#wh').innerHTML=S.f.map((x,k)=>`<label><input type="radio" name="w" value="${k}"${k===i?' checked':''}>${AV(k)}<span>${esc(x[0])}</span></label>`).join('');$('#pa').value='';pick='';quick();$('#pd').showModal();(i>=0?$('#pa'):$('#wh input')).focus()}
+const who=()=>{const e=$('#wh :checked');return e?+e.value:-1};
+/* القسط والباقي يتبعان الرفيق المختار، ولو اختير المبلغ قبل تغييره */
+function quick(){$('#pe').hidden=true;const i=who(),l=i<0?0:rem(i),mo=months(),set=(q,t,v,off)=>{const b=$(q);b.hidden=off;b.disabled=!v;b.dataset.v=v||'';b.innerHTML=`<small>${t}</small>${v?n0(v):'—'}`};
+ set('#qm','القسط الشهري',l&&mo?Math.ceil(l/mo):0,mo<2||i>=0&&!l);set('#qr','كل الباقي',l,!S.target||i>=0&&!l);
+ if(pick)$('#pa').value=$(pick==='m'?'#qm':'#qr').dataset.v}
+const need=(m,e)=>{$('#pe').textContent=m;$('#pe').hidden=false;e.focus()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(a==='pay')openPay(+(b.dataset.w??-1));else{$('#sd').open=true;$('#sd').scrollIntoView();$('#set').elements.target.focus()}});
+$('#wh').onchange=quick;$('#pa').oninput=()=>{pick='';$('#pe').hidden=true};$('.qk').onclick=e=>{const b=e.target.closest('button');if(b){$('#pa').value=b.dataset.v;pick=b.dataset.k||'';$('#pe').hidden=true}};$('#px').onclick=()=>$('#pd').close();$('#pd').onclick=e=>{if(e.target===$('#pd'))$('#pd').close()};
 $('#al button').onclick=()=>{put('qatta-al',$('#al').dataset.k);$('#al').hidden=true};
 $('#cx').onclick=()=>{flip=!flip;const c=$('#cx');c.classList.toggle('on',flip);c.setAttribute('aria-pressed',flip);c.querySelectorAll('.cf').forEach((e,i)=>e.setAttribute('aria-hidden',(i===1)!==flip))};
 document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{cur=b.dataset.cur;draw()});
-$('#pay').onsubmit=e=>{e.preventDefault();const i=who(),v=amt($('#pa').value);if(!v)return;const nm=S.f[i][0];$('#pd').close();commit(o=>o.f[i][1]+=v,`أُضيفت ${n0(v)} ر.س إلى ${nm}`,1);scrollTo({top:0,behavior:'smooth'})};
+$('#pay').onsubmit=e=>{e.preventDefault();const i=who(),v=amt($('#pa').value);if(i<0)return need('اختر من دفع',$('#wh input'));if(!v)return need('اكتب المبلغ',$('#pa'));const nm=S.f[i][0];$('#pd').close();commit((o,at)=>{o.f[i][1]+=v;o.last=[i,v,at]},`أُضيفت ${n0(v)} ر.س إلى ${nm}`,1);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('#fl').onclick=e=>{const b=e.target.closest('[data-rm]');if(!b)return;if($('#fl').children.length<3){toast('أقل عدد رفيقان.');return}b.parentElement.remove()};
-$('#addf').onclick=()=>{if($('#fl').children.length>5){toast('أقصى عدد ستة رفقاء.');return}$('#fl').insertAdjacentHTML('beforeend',frow(['',0,'']));$('#fl').lastElementChild.querySelector('input').focus()};
-$('#set').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p=d.getAll('p');commit(o=>{for(const k of['title','date','from','target','sym','rate'])o[k]=d.get(k);const l=d.getAll('l');o.f=d.getAll('n').map((n,i)=>[n,p[i],l[i]])},'تم الحفظ');$('#sd').open=false;scrollTo(0,0)};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('نُسخ الرابط، ألصقه في مجموعتكم');markSent()}catch{$('#ln').value=t;$('#ln').hidden=false;$('#ln').select();toast('انسخ الرابط من الحقل')}};
-const share=async()=>{const u=link();if(navigator.share){try{await navigator.share({title:'قطة '+S.title,url:u});markSent();return}catch(e){if(e.name==='AbortError')return}}copy(u)};
-$('#copy').onclick=()=>copy(link());$('#share').onclick=share;$('#fab').onclick=()=>openPay(0);
-$('#imp').onsubmit=e=>{e.preventDefault();const o=dec($('#il').value);if(!o){toast('هذا الرابط لا يحوي بيانات قطة.');return}$('#il').value='';use(o,'فُتحت بيانات الرابط')};
-$('#ub').onclick=()=>use(other,'اعتُمدت نسخة الرابط');$('#kb').onclick=()=>{other=null;keep();draw()};
+$('#addf').onclick=()=>{if($('#fl').children.length>5){toast('أقصى عدد ستة رفقاء.');return}$('#fl').insertAdjacentHTML('beforeend',frow(['',0,''],''));$('#fl').lastElementChild.querySelector('input').focus()};
+$('#set').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p=d.getAll('p');commit(o=>{for(const k of['title','date','from','target','sym','rate'])o[k]=d.get(k);const l=d.getAll('l');o.f=d.getAll('n').map((n,i)=>[n,p[i],l[i]]);
+ /* تبقى آخر دفعة ما بقي صاحبها ولم يُصحح مبلغه */
+ const L=o.last,k=L?[...$('#fl').children].findIndex(e=>e.dataset.i===String(L[0])):-1;if(L){if(k>=0&&amt(p[k])===S.f[L[0]][1])L[0]=k;else delete o.last}},'تم الحفظ');$('#sd').open=false;scrollTo(0,0)};
+/* رسالة جماعية بالريال دائمًا، بلا أسماء ولا أرصدة أفراد */
+const note=()=>{const T=S.target,g=goalOf(),c=counted(),got=S.f.reduce((a,x)=>a+x[1],0),d=S.date?Math.round((Date.parse(S.date)-today())/864e5):-1,h=reached(),m=T&&c<g?next():null;
+ return[`قطة ${S.title} ✈️`,T?`جمعنا ${n0(c)} من ${n0(g)} ر.س (${Math.floor(c/g*100)}%)`:`جمعنا ${n0(got)} ر.س`,h&&`بلغنا ${h} 🎉`,m?`محطتنا القادمة: ${m.name}، باقٍ ${n0(m.left)} ر.س`:T?'اكتملت القطة 🎉':'',d===0?'السفر اليوم':d>0?`باقٍ ${d===1?'يوم واحد':d===2?'يومان':d+' '+dayw(d)} على السفر`:''].filter(Boolean).join('\n')};
+/* رابط حقيقي فلا يحجبه المتصفح. فتح واتساب لا يثبت الإرسال، فيُسأل المستخدم عند عودته */
+let ask=null;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-wa]'))return;const was=sent,at=S.at,un=unsent(S);setTimeout(()=>{markSent();
+ ask=()=>un&&S.at===at?toast('إن لم تُرسل الرسالة فأعدها للتذكير',()=>{sent=was;put('qatta-sent',was);draw()},'لم أرسلها'):0;ask()},0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ask){ask();ask=null}});
+const share=async()=>{const url=link(),text=note();if(navigator.share){try{await navigator.share({title:'قطة '+S.title,text,url});markSent();return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);markSent();toast('نُسخ الملخص والرابط، ألصقهما في مجموعتكم')}catch{$('#ln').value=url;$('#ln').hidden=false;$('#ln').select();toast('انسخ الرابط من الحقل')}};
+$('#share').onclick=share;$('#fab').onclick=()=>openPay(-1);
+$('#imp').onsubmit=e=>{e.preventDefault();const o=dec($('#il').value);if(!o){toast('لا يحوي النص رابط قطة');return}$('#il').value='';if(loses(o,S)){other=o;draw()}else use(o,'فُتح الرابط');scrollTo(0,0)};
+$('#ub').onclick=()=>use(other,'اعتُمد الرابط');$('#kb').onclick=()=>{other=null;keep();draw()};
 const same=(a,b)=>JSON.stringify([a.title,a.date,a.target,a.f.map(x=>[x[0],x[1]]).sort()])===JSON.stringify([b.title,b.date,b.target,b.f.map(x=>[x[0],x[1]]).sort()]);
-function boot(){sent=+get('qatta-sent')||0;const h=dec(location.hash),l=local(),b=l&&l.at>=SEED.at?l:SEED;other=null;if(h&&h.at>=b.at)S=h;else{S=b;if(h&&!same(h,b))other=h}if(!other)keep();draw();fill()}
+function boot(){sent=+get('qatta-sent')||0;const h=dec(location.hash),l=local(),b=l&&l.at>=SEED.at?l:SEED;S=b;other=null;$('#toast').hidden=true;
+ if(h){const risk=loses(h,b);if(h.at>b.at&&!risk)S=h;else if(h.at>b.at||!same(h,b))other=h}if(!other)keep();draw();fill()}
 onhashchange=boot;boot();
 </script></body></html>
