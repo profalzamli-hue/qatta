@@ -282,13 +282,19 @@ async function derive(code,salt){const m=await crypto.subtle.importKey('raw',new
 async function unseal(t,k){const p=parts(t);if(!p)return null;try{return clean(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:p.iv},await raw(k),p.c))))}catch{return null}}
 /* يُحفظ في الجهاز مشفّرًا، ثم يُحدَّث العنوان وأزرار المشاركة */
 async function seal(){const o=S,k=lock,iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await raw(k),new TextEncoder().encode(JSON.stringify(o)))),a=new Uint8Array(28+c.length);a.set(parts(VAULT).s);a.set(iv,16);a.set(c,28);
- if(S!==o||lock!==k||demo)return;sealed={of:o,t:b64(a)};try{localStorage.setItem(KEY,'e:'+sealed.t)}catch{toast('لم يحفظ المتصفح التعديل. أرسل الرابط لتحتفظ به.')}try{history.replaceState(null,'','#e='+sealed.t)}catch{}links()}
+ if(S!==o||lock!==k||demo)return;sealed={of:o,t:b64(a)+pack(o)};put('qatta-shape',JSON.stringify(shell(o)));try{localStorage.setItem(KEY,'e:'+b64(a))}catch{toast('لم يحفظ المتصفح التعديل. أرسل الرابط لتحتفظ به.')}try{history.replaceState(null,'','#e='+sealed.t)}catch{}links()}
 /* ما في الجهاز: مشفّر، أو مكشوف من إصدار سابق فيُنقل عند أول فتح */
 async function local(){const t=get(KEY);if(!t)return null;if(t.startsWith('e:')){const o=await unseal(t.slice(2),lock);if(!o)put('qatta-old',t);return o}try{return clean(JSON.parse(t))}catch{return null}}
 const read=async t=>{const m=String(t).match(/#e=([\w-]+)/);return m?await unseal(m[1],lock):dec(t)};
 function land(h){if(h){const b=S,risk=loses(h,b);if(h.at>b.at&&!risk)S=h;else if(h.at>b.at||!same(h,b))other=h}if(!other)keep();draw();fill()}
 let turn=0;
 async function enter(){const id=++turn,v=await unseal(VAULT,lock),l=await local(),t=location.hash,h=await read(t);if(id!==turn)return;demo=false;origin=v.at;S=l&&l.at>=v.at?l:v;land(h);if(!h&&/^#[qe]=/.test(t))toast('الرابط ناقص أو تالف. عُرضت آخر بيانات محفوظة.')}
+/* النموذج الفارغ يتبع بنية الرحلة: أسماء البنود وعدد الرفقاء فقط. لا اسم رفيق ولا مبلغ ولا وجهة ولا موعد */
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],
+ shell=o=>{const f=o.f.map(x=>x[0]).filter(n=>n.length>1);return{n:o.f.length,x:items(o).map(x=>f.some(n=>x[0].includes(n))?'بند آخر':x[0])}},
+ fit=m=>{if(!m||!Array.isArray(m.x))return null;const n=Math.min(6,Math.max(2,+m.n||3));return{...SEED,f:ORD.slice(0,n).map((k,i)=>['الرفيق '+k,0,String(i+1)]),x:m.x.slice(0,14).map(t=>[String(t??'').trim().slice(0,24)||'بند',0,0])}},
+ pack=o=>{const m=shell(o),d=shell(SEED);return JSON.stringify(m)===JSON.stringify(d)?'':'&m='+b64(new TextEncoder().encode(JSON.stringify(m)))};
+function model(){try{const m=location.hash.match(/&m=([\w-]+)/),o=m&&fit(JSON.parse(new TextDecoder().decode(un64(m[1]))));if(o)return o}catch{}try{return fit(JSON.parse(get('qatta-shape')))||SEED}catch{return SEED}}
 /* لوحة الرمز: خلفها النموذج الفارغ لا البيانات */
 const pin=$('#pn'),cells=()=>[...$('#bx').children].forEach((e,i)=>{e.className=i<pin.value.length?'on':i===pin.value.length?'at':''});
 function gate(){pin.value='';pin.disabled=false;cells();$('#lm').textContent='أدخل الرمز المكوّن من أربعة أرقام';$('#lw').hidden=true;$('#lp1').hidden=false;if(!$('#ld').open)$('#ld').showModal();pin.focus()}
@@ -296,8 +302,8 @@ pin.oninput=async()=>{pin.value=pin.value.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-
  pin.disabled=true;$('#lm').textContent='يُفتح…';const k=await derive(pin.value,parts(VAULT).s);if(!await unseal(VAULT,k)){$('#lp1').hidden=true;$('#lw').hidden=false;$('#ly').focus();return}
  lock=k;try{sessionStorage.setItem('qatta-k',k)}catch{}pin.value='';await enter();$('#ld').close()};
 $('#lf').onsubmit=e=>e.preventDefault();$('#ld').addEventListener('cancel',e=>e.preventDefault());
-$('#lr').onclick=gate;$('#ly').onclick=()=>{demo=true;S=SEED;other=null;$('#ld').close();draw();fill();scrollTo(0,0)};$('#dm button').onclick=gate;
-function boot(){sent=+get('qatta-sent')||0;turn++;other=null;$('#toast').hidden=true;try{lock=sessionStorage.getItem('qatta-k')}catch{lock=null}if(lock){enter();return}S=SEED;demo=true;draw();fill();gate()}
+$('#lr').onclick=gate;$('#ly').onclick=()=>{demo=true;S=model();other=null;$('#ld').close();draw();fill();scrollTo(0,0)};$('#dm button').onclick=gate;
+function boot(){sent=+get('qatta-sent')||0;turn++;other=null;$('#toast').hidden=true;try{lock=sessionStorage.getItem('qatta-k')}catch{lock=null}if(lock){enter();return}S=model();demo=true;draw();fill();gate()}
 onhashchange=boot;boot();
 
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
