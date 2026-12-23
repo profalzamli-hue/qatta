@@ -113,7 +113,7 @@ const WL="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -24 286.82 124\"
 const $=q=>document.querySelector(q),USD=3.75,KEY='qatta-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),amt=v=>{v=Math.round(+v);return v>0?Math.min(1e7,v):0},LTR=s=>'\u2066'+s+'\u2069';
 /* النموذج الفارغ: يظهر خلف لوحة الرمز، ولمن أراد الاطلاع بلا رمز */
-const SEED={title:'رحلتنا',date:'',from:'',target:0,sym:'',rate:0,f:[['الرفيق الأول',0,'1'],['الرفيق الثاني',0,'2'],['الرفيق الثالث',0,'3']],x:['تذاكر الطيران','السكن','التنقلات','الإنترنت والاتصال','الطعام','المعالم والجولات','التأمين والوثائق','الطوارئ'].map(n=>[n,0,0]),at:0};
+const SEED={title:'رحلتنا',date:'',from:'',target:0,sym:'',rate:0,f:[['الرفيق الأول',0,'1','المحاسب'],['الرفيق الثاني',0,'2','المصوّر'],['الرفيق الثالث',0,'3','الذوّاق']],x:['تذاكر الطيران','السكن','التنقلات','الإنترنت والاتصال','الطعام','المعالم والجولات','التأمين والوثائق','الطوارئ'].map(n=>[n,0,0]),at:0};
 /* بيانات الرحلة مشفّرة بالرمز: ملح 16، ثم متجه 12، ثم النص */
 const VAULT='TJd5NdFYkS0jTjs8lvQTmR9YBpVEOzXw61io38l9UcxRyqJdKNNyrkqBgMQxsJO0mnbOcPHT5lbWKKt1I1Ckh65K_ph61Zp6jE-vO4jSA8YWJ4P4f9eFVveOBorvN-h69hZfCjSkM-1R4IeqJ0ySRr-evLxS4qbjj09r9RivhcxQnIWgtCpFx7PwsXEfHIHpIe-u_NqTDJJrN8sdfF9EpqxIBDFmfTgjZ1epMKBJXN-tiSR3bbu90nlzHD29uC4ym09vg3ZiP-XvHfH1a5kNPHwzN7IjNZm7yGv1pzlhpc7gcwBoONpNL2sOkCwY-MSq2wN6Uc77B0oh9ZyRi0X9iAC4l3B51F3FTLbOOnxCW7Bv-cUadmCgFSVEgNPTvak3KCkPpoyr';
 /* [البند، التقدير للجميع، المصروف]. التقدير الأولي من «رحلة الأصدقاء»: أعلى المدى للفرد × 3 × 3.75، مقربًا. الصفر: لم يُقدّر */
@@ -305,15 +305,15 @@ async function seal(){const o=S,k=lock,iv=crypto.getRandomValues(new Uint8Array(
 /* ما في الجهاز: مشفّر، أو مكشوف من إصدار سابق فيُنقل عند أول فتح */
 async function local(){const t=get(KEY);if(!t)return null;if(t.startsWith('e:')){const o=await unseal(t.slice(2),lock);if(!o)put('qatta-old',t);return dress(o)}try{return dress(clean(JSON.parse(t)))}catch{return null}}
 /* نسخة أقدم من خانة الدور تأخذ أدوارها من البيانات المشفّرة. والدور الممسوح عمدًا يبقى ممسوحًا */
-let roles={};const dress=o=>{if(o)o.f.forEach(x=>{if(x.length<4&&roles[x[2]])x[3]=roles[x[2]]});return o};
+let roles={};const dress=o=>{if(o)o.f.forEach(x=>{const r=roles[x[2]]||roles['='+x[0]];if(x.length<4&&r)x[3]=r});return o};
 const read=async t=>{const m=String(t).match(/#e=([\w-]+)/);return dress(m?await unseal(m[1],lock):dec(t))};
 function land(h){if(h){const b=S,risk=loses(h,b);if(h.at>b.at&&!risk)S=h;else if(h.at>b.at||!same(h,b))other=h}if(!other)keep();draw();fill()}
 let turn=0;
-async function enter(){const id=++turn,v=await unseal(VAULT,lock);v.f.forEach(x=>{if(x[3])roles[x[2]]=x[3]});const l=await local(),t=location.hash,h=await read(t);if(id!==turn)return;demo=eg=false;origin=v.at;S=l&&l.at>=v.at?l:v;land(h);if(!h&&/^#[qe]=/.test(t))toast('الرابط ناقص أو تالف. عُرضت آخر بيانات محفوظة.')}
-/* النموذج الفارغ يتبع بنية الرحلة: أسماء البنود وعدد الرفقاء فقط. لا اسم رفيق ولا مبلغ ولا وجهة ولا موعد */
+async function enter(){const id=++turn,v=await unseal(VAULT,lock);v.f.forEach(x=>{if(x[3])roles[x[2]]=roles['='+x[0]]=x[3]});const l=await local(),t=location.hash,h=await read(t);if(id!==turn)return;demo=eg=false;origin=v.at;S=l&&l.at>=v.at?l:v;land(h);if(!h&&/^#[qe]=/.test(t))toast('الرابط ناقص أو تالف. عُرضت آخر بيانات محفوظة.')}
+/* النموذج الفارغ يتبع بنية الرحلة: أسماء البنود وعدد الرفقاء وأدوارهم فقط. لا اسم رفيق ولا مبلغ ولا وجهة ولا موعد */
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],
- shell=o=>{const f=o.f.map(x=>x[0]).filter(n=>n.length>1);return{n:o.f.length,x:items(o).map(x=>f.some(n=>x[0].includes(n))?'بند آخر':x[0])}},
- fit=m=>{if(!m||!Array.isArray(m.x))return null;const n=Math.min(6,Math.max(2,+m.n||3));return{...SEED,f:ORD.slice(0,n).map((k,i)=>['الرفيق '+k,0,String(i+1)]),x:m.x.slice(0,14).map(t=>[String(t??'').trim().slice(0,24)||'بند',0,0])}},
+ shell=o=>{const f=o.f.map(x=>x[0]).filter(n=>n.length>1);return{n:o.f.length,x:items(o).map(x=>f.some(n=>x[0].includes(n))?'بند آخر':x[0]),r:o.f.map(x=>f.some(n=>(x[3]||'').includes(n))?'':x[3]||'')}},
+ fit=m=>{if(!m||!Array.isArray(m.x))return null;const n=Math.min(6,Math.max(2,+m.n||3));return{...SEED,f:ORD.slice(0,n).map((k,i)=>['الرفيق '+k,0,String(i+1),Array.isArray(m.r)?String(m.r[i]??'').trim().slice(0,16):'']),x:m.x.slice(0,14).map(t=>[String(t??'').trim().slice(0,24)||'بند',0,0])}},
  pack=o=>{const m=shell(o),d=shell(SEED);return JSON.stringify(m)===JSON.stringify(d)?'':'&m='+b64(new TextEncoder().encode(JSON.stringify(m)))};
 function model(){try{const m=location.hash.match(/&m=([\w-]+)/),o=m&&fit(JSON.parse(new TextDecoder().decode(un64(m[1]))));if(o)return o}catch{}try{return fit(JSON.parse(get('qatta-shape')))||SEED}catch{return SEED}}
 /* الافتتاح: الخانات تنهض وتتشكل شعارًا، ثم يدور وتتسع حلقته عن الصفحة. لمسة واحدة تتجاوزه */
@@ -360,5 +360,5 @@ onpopstate=e=>{document.querySelectorAll('dialog[open]:not(#ld,#op)').forEach(d=
 function boot(){view(history.state&&history.state.q,1);sent=+get('qatta-sent')||0;turn++;other=null;$('#toast').hidden=true;try{lock=sessionStorage.getItem('qatta-k')}catch{lock=null}if(lock){enter();return}S=model();demo=true;eg=false;draw();fill();gate()}
 onhashchange=()=>{if(kept!==null&&location.hash===kept){kept=null;return}boot()};boot();
 
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker,had=sw.controller;sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});/* نسخة أحدث: تُفتح من نفسها ما دام المستخدم على لوحة الرمز ولم يكتب */let once=0;sw.addEventListener('controllerchange',()=>{if(had&&!once++&&$('#ld').open&&!pin.value&&!pin.disabled)location.reload()})}
 </script></body></html>
