@@ -93,7 +93,7 @@ fieldset{border:0;border-top:1px solid var(--line);padding-top:14px;display:grid
 <button type="button" class="card" id="gx"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l2-1.500 2 1.500 2-1.500 2 1.500 2-1.500 2 1.500V3z M9 8h6 M9 12h6"/></svg></span><span><b>المصروفات</b><span class="m" id="gm"></span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></button>
 <section class="card" id="xk"><div class="row"><h2>بنود المصروفات</h2><span class="m" id="xh0"></span></div><div class="li" id="xs"></div><div class="xs2" id="xz"></div><div class="fc" id="xt"></div></section>
 </div>
-<footer class="m"><b>رفقة أجمل، وحسابات أوضح.</b><span id="stamp"></span></footer>
+<footer class="m"><b>رفقة أجمل، وحسابات أوضح.</b><span id="stamp"></span><p class="m" id="ns" role="status" hidden></p></footer>
 </main>
 <dialog id="pd" aria-labelledby="pt"><form id="pay" novalidate><div class="row"><h2 id="pt">سجّل دفعة</h2><button type="button" class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div><div><span class="lb" id="wl">من دفع؟</span><div class="wh" id="wh" role="radiogroup" aria-labelledby="wl"></div></div><label>المبلغ (ر.س)<input class="amt" id="pa" type="number" inputmode="numeric" min="1" max="10000000" placeholder="0" required></label><div class="qk"><button type="button" id="qm" data-k="m"></button><button type="button" id="qr" data-k="r"></button><button type="button" data-v="1000">1,000</button></div><p class="cf" id="pc" aria-live="polite" hidden></p><p class="er" id="pe" role="alert" hidden></p><button class="btn">أكّد الدفعة</button></form></dialog>
 <dialog id="ed" aria-labelledby="et"><form id="ex" novalidate><div class="row"><h2 id="et">سجّل مصروفًا</h2><button type="button" class="ib" data-close aria-label="إغلاق"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div><div><span class="lb" id="el">على أي بند؟</span><div class="wh x" id="ew" role="radiogroup" aria-labelledby="el"></div></div><label>المبلغ (ر.س)<input class="amt" id="ea" type="number" inputmode="numeric" min="1" max="10000000" placeholder="0" required></label><p class="cf" id="ec" aria-live="polite" hidden></p><p class="er" id="ee" role="alert" hidden></p><button class="btn">أكّد المصروف</button></form></dialog>
@@ -129,6 +129,9 @@ function clean(o){if(!o||typeof o!=='object'||!Array.isArray(o.f))return null;co
  const q=Array.isArray(o.last)?o.last:[],i=q[0],v=amt(q[1]),t=+q[2];if(Number.isInteger(i)&&f[i]&&v&&v<=f[i][1]&&t>0&&t<Date.now()+864e5)z.last=[i,v,t];
  /* آخر يوم دفع لكل رفيق، بالرمز: يلزم حساب الرواتب وحده */
  if(o.pt&&typeof o.pt==='object'){const p=Object.entries(o.pt).filter(([k,v])=>f.some(x=>x[2]===k)&&+v>0&&+v<Date.now()+864e5).slice(0,6).map(([k,v])=>[k,+v]);if(p.length)z.pt=Object.fromEntries(p)}
+ /* سجل المزامنة: وقت كل حقل، وعدّاد كل جهاز */
+ if(o.m&&typeof o.m==='object'&&!Array.isArray(o.m)){const top=Date.now()+864e5,num=v=>Number.isFinite(v)&&Math.abs(v)<=1e8;z.m={};z.c={};Object.entries(o.m).slice(0,240).forEach(([k,v])=>{if(k.length<48&&v>0)z.m[k]=Math.min(+v,top)});
+  Object.entries(o.c&&typeof o.c==='object'?o.c:{}).slice(0,40).forEach(([d,e])=>{if(d.length>8||!e||typeof e!=='object')return;const q={};Object.entries(e).slice(0,60).forEach(([k,v])=>{if(k.length<48&&Array.isArray(v)&&num(v[0])&&num(v[1]))q[k]=[Math.round(v[0]),Math.round(v[1])]});if(Object.keys(q).length)z.c[d]=q})}
  if(Array.isArray(o.x))z.x=o.x.filter(Array.isArray).slice(0,14).map(e=>[String(e[0]??'').trim().slice(0,24)||'بند',amt(e[1]),amt(e[2])]);return z}
 const enc=o=>{let s='';new TextEncoder().encode(JSON.stringify(o)).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const dec=t=>{try{const m=String(t).match(/#q=([\w-]+)/);if(!m)return null;return clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))))}catch{return null}};
@@ -139,7 +142,7 @@ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>
 const toast=(m,undo,lbl='تراجع')=>{const e=$('#toast');e.textContent=m;if(undo){const b=document.createElement('button');b.textContent=lbl;b.onclick=()=>{e.hidden=true;undo()};e.append(b)}e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,undo?8000:4000)};
 const AV=(i,c='')=>`<span class="av ${c}" aria-hidden="true">${esc(S.f[i][2])}</span>`,today=()=>Date.parse(new Date().toLocaleDateString('en-CA')),markSent=()=>{sent=S.at;put('qatta-sent',S.at);draw()};
 function keep(){if(lock&&!demo)seal();return true}
-const full=o=>JSON.stringify([o.title,o.date,o.from,o.target,o.sym,o.rate,o.f,items(o)]),unsent=o=>o.at>origin&&o.at!==sent&&+get('qatta-mine')===o.at;
+const full=o=>JSON.stringify([o.title,o.date,o.from,o.target,o.sym,o.rate,o.f,items(o)]),unsent=o=>net!=='ok'&&o.at>origin&&o.at!==sent&&+get('qatta-mine')===o.at;
 /* ما دفعه الرفيق نفسه في النسخة الأخرى، بالاسم ثم بالترتيب */
 const paid=(o,x,i)=>(o.f.find(y=>y[0]===x[0])||o.f[i]||[0,0])[1];
 /* هل يضيع باعتماد h شيء مسجل في هذا الجهاز؟ */
@@ -148,9 +151,9 @@ const shape=o=>JSON.stringify([o.title,o.date,o.from,o.target,o.sym,o.rate,o.f.m
 function show(o){S=o;other=null;keep();draw();fill()}
 function use(o,m){const was=S;show(o);toast(m,()=>show(was))}
 function commit(ch,m,undo){const was=S,mine=get('qatta-mine'),o=structuredClone(S);at=Math.max(Date.now(),S.at+1);ch(o,at);const c=clean(o);if(full(c)===full(S)){toast('لا تغيير');return}
- c.at=at;S=c;if(!demo)put('qatta-mine',c.at);const ok=keep();draw();fill();
+ c.at=at;S=stamp(was,c,at);const mineS=S;if(!demo)put('qatta-mine',c.at);const ok=keep();draw();fill();if(!demo)sync();
  /* التراجع بعد المشاركة تعديل جديد يحتاج إلى مشاركة، وقبلها عودة تامة */
- toast(ok?m:'تم التعديل، لكن المتصفح لم يحفظه. أرسل الرابط لتحتفظ به.',ok&&undo?()=>{const at=sent===c.at?Math.max(Date.now(),c.at+1):was.at;S={...was,at};put('qatta-mine',at===was.at?mine||0:at);keep();draw();fill()}:0)}
+ toast(ok?m:'تم التعديل، لكن المتصفح لم يحفظه. أرسل الرابط لتحتفظ به.',ok&&undo?()=>{if(mineS.m&&!demo){S=revert(was,mineS);put('qatta-mine',S.at);keep();draw();fill();sync();return}const at=sent===c.at?Math.max(Date.now(),c.at+1):was.at;S={...was,at};put('qatta-mine',at===was.at?mine||0:at);keep();draw();fill()}:0)}
 const months=()=>paydays().length,rem=i=>Math.max(0,S.target-S.f[i][1]),dayw=d=>{const k=d%100;return k>2&&k<11?'أيام':k>10?'يومًا':'يوم'};
 /* المحطات للمجموعة كلها: الربع فالنصف فثلاثة الأرباع فالاكتمال. المحتسب ما كان ضمن الحصص */
 const MS=['ربع الطريق','نصف الطريق','ثلاثة أرباع الطريق','اكتمال القطة'],goalOf=()=>S.target*S.f.length,counted=(L)=>S.f.reduce((a,x,i)=>a+Math.min(x[1]-(L&&L[0]===i?L[1]:0),S.target),0),
@@ -175,7 +178,7 @@ const daysTo=()=>S.date?Math.round((Date.parse(S.date)-today())/864e5):null;
 function brief(F){const d=daysTo(),un=unsent(S),hit=reached(),L=[];let H;
  if(!F.T)H=['حددوا حصة كل رفيق','بها تظهر نسبة الجمع والمتبقي.','افتح الإعدادات','set'];
  else if(F.done){const t=F.fore<0?`لكن التكلفة المتوقعة تزيد على الميزانية بمقدار ${mu(-F.fore)}.`:F.none||!F.due?'التقدير الحالي ضمن الميزانية، وبقيت بنود لم تُقدَّر.':'رحلتكم جاهزة ماليًا.';H=['اكتملت مساهمات جميع الرفقاء',t]}
- else{const g=next();H=hit&&un?[`بلغتم ${hit}`,`اكتمل جمع ${LTR(F.pct+'%')} من ميزانية الرحلة.`]:[g.k===3?`تبقّى ${mu(F.left)} لاكتمال الجمع`:`تبقّى ${mu(g.left)} لبلوغ ${g.name}`,`اكتمل جمع ${LTR(F.pct+'%')} من ميزانية الرحلة.`]}
+ else{const g=next();H=hit&&(un||net==='ok')?[`بلغتم ${hit}`,`اكتمل جمع ${LTR(F.pct+'%')} من ميزانية الرحلة.`]:[g.k===3?`تبقّى ${mu(F.left)} لاكتمال الجمع`:`تبقّى ${mu(g.left)} لبلوغ ${g.name}`,`اكتمل جمع ${LTR(F.pct+'%')} من ميزانية الرحلة.`]}
  if(F.T&&un&&!demo){H[1]+=' لديكم تعديل لم يُرسل.';H[2]='أرسل إلى مجموعة الواتساب';H[3]='wa'}
  if(F.bal<0)L.push(['bad',`المصروف يزيد على المحصّل بمقدار ${mu(-F.bal)}`]);
  if(F.over.length){const o=F.over[0];L.push(['bad',`تجاوز بند ${esc(o[0])} تقديره بمقدار ${mu(o[2]-o[1])}${F.over.length>1?'، ومعه بنود أخرى':''}`])}
@@ -319,7 +322,7 @@ async function paint(){const F=fin(),W=1080,H=1350,c=document.createElement('can
  T('مصروفات الرحلة المشتركة، بكل بساطة.',W/2,1280,32,400,'#C5DCD3','center');
  return new Promise((r,j)=>c.toBlob(b=>b?r(b):j(),'image/png'))}
 $('#ig').onclick=async()=>{const file=new File([blob],'qatta.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=iu;a.download='qatta.png';a.click();toast('حُفظت الصورة في التنزيلات')};
-$('#imp').onsubmit=async e=>{e.preventDefault();if(demo){toast('أدخل الرمز أولًا');return}const o=await read($('#il').value);if(!o){toast('لا يحوي النص رابط قَطّة');return}$('#il').value='';$('#sd').close();if(loses(o,S)){other=o;draw()}else use(o,'فُتح الرابط');scrollTo(0,0)};
+$('#imp').onsubmit=async e=>{e.preventDefault();if(demo){toast('أدخل الرمز أولًا');return}const o=await read($('#il').value);if(!o){toast('لا يحوي النص رابط قَطّة');return}$('#il').value='';$('#sd').close();if(!S.m&&!o.m&&loses(o,S)){other=o;draw()}else if(S.m||o.m){const b=S;S=join(S,o);keep();draw();fill();sync();toast(look(b)===look(S)?'لا جديد في هذا الرابط':'أُضيف ما في الرابط')}else use(o,'فُتح الرابط');scrollTo(0,0)};
 $('#ub').onclick=()=>use(other,'اعتُمد الرابط');$('#kb').onclick=()=>{other=null;keep();draw()};
 const same=(a,b)=>JSON.stringify(items(a))===JSON.stringify(items(b))&&JSON.stringify([a.title,a.date,a.target,a.f.map(x=>[x[0],x[1]]).sort()])===JSON.stringify([b.title,b.date,b.target,b.f.map(x=>[x[0],x[1]]).sort()]);
 /* ===== الرمز: PBKDF2 ثم AES-GCM. لا يُحفظ الرمز، ويبقى مفتاحه حتى تُغلق الصفحة ===== */
@@ -329,8 +332,9 @@ const b64=a=>{let s='';a.forEach(b=>s+=String.fromCharCode(b));return btoa(s).re
 async function derive(code,salt){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return b64(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},m,256)))}
 async function unseal(t,k){const p=parts(t);if(!p)return null;try{return clean(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:p.iv},await raw(k),p.c))))}catch{return null}}
 /* يُحفظ في الجهاز مشفّرًا، ثم يُحدَّث العنوان وأزرار المشاركة */
-async function seal(){const o=S,k=lock,iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await raw(k),new TextEncoder().encode(JSON.stringify(o)))),a=new Uint8Array(28+c.length);a.set(parts(VAULT).s);a.set(iv,16);a.set(c,28);
- if(S!==o||lock!==k||demo)return;sealed={of:o,t:b64(a)+pack(o)};put('qatta-shape',JSON.stringify(shell(o)));try{localStorage.setItem(KEY,'e:'+b64(a))}catch{toast('لم يحفظ المتصفح التعديل. أرسل الرابط لتحتفظ به.')}try{history.replaceState(history.state,'','#e='+sealed.t)}catch{}links()}
+async function cipher(o,k){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await raw(k),new TextEncoder().encode(JSON.stringify(o)))),a=new Uint8Array(28+c.length);a.set(parts(VAULT).s);a.set(iv,16);a.set(c,28);return b64(a)}
+async function seal(){const o=S,k=lock,z=await cipher(o,k);
+ if(S!==o||lock!==k||demo)return;sealed={of:o,t:z+pack(o)};put('qatta-shape',JSON.stringify(shell(o)));try{localStorage.setItem(KEY,'e:'+z)}catch{toast('لم يحفظ المتصفح التعديل. أرسل الرابط لتحتفظ به.')}try{history.replaceState(history.state,'','#e='+sealed.t)}catch{}links()}
 /* ما في الجهاز: مشفّر، أو مكشوف من إصدار سابق فيُنقل عند أول فتح */
 async function local(){const t=get(KEY);if(!t)return null;if(t.startsWith('e:')){const o=await unseal(t.slice(2),lock);if(!o)put('qatta-old',t);return dress(o)}try{return dress(clean(JSON.parse(t)))}catch{return null}}
 /* نسخة أقدم من خانة الدور تأخذ أدوارها من البيانات المشفّرة. والدور الممسوح عمدًا يبقى ممسوحًا */
@@ -338,9 +342,9 @@ async function local(){const t=get(KEY);if(!t)return null;if(t.startsWith('e:'))
 const NEW={'المحاسب':'أمين الصندوق','الذوّاق':'خبير المذاق'};
 let roles={};const dress=o=>{if(o)o.f.forEach(x=>{if(o.at<Date.UTC(2026,11,24,5)&&NEW[x[3]])x[3]=NEW[x[3]];const r=roles[x[2]]||roles['='+x[0]];if(x.length<4&&r)x[3]=r});return o};
 const read=async t=>{const m=String(t).match(/#e=([\w-]+)/);return dress(m?await unseal(m[1],lock):dec(t))};
-function land(h){if(h){const b=S,risk=loses(h,b);if(h.at>b.at&&!risk)S=h;else if(h.at>b.at||!same(h,b))other=h}if(!other)keep();draw();fill()}
+function land(h){if(h&&(h.m||S.m))S=join(S,h);else if(h){const b=S,risk=loses(h,b);if(h.at>b.at&&!risk)S=h;else if(h.at>b.at||!same(h,b))other=h}if(!other)keep();draw();fill()}
 let turn=0;
-async function enter(){const id=++turn,v=await unseal(VAULT,lock);v.f.forEach(x=>{if(x[3])roles[x[2]]=roles['='+x[0]]=x[3]});const l=await local(),t=location.hash,h=await read(t);if(id!==turn)return;demo=eg=false;origin=v.at;S=l&&l.at>=v.at?l:v;land(h);if(!h&&/^#[qe]=/.test(t))toast('الرابط ناقص أو تالف. عُرضت آخر بيانات محفوظة.')}
+async function enter(){const id=++turn,v=await unseal(VAULT,lock);v.f.forEach(x=>{if(x[3])roles[x[2]]=roles['='+x[0]]=x[3]});const l=await local(),t=location.hash,h=await read(t);if(id!==turn)return;demo=eg=false;origin=v.at;V0=v;rev=-1;S=l&&l.at>=v.at?l:v;land(h);if(!h&&/^#[qe]=/.test(t))toast('الرابط ناقص أو تالف. عُرضت آخر بيانات محفوظة.');sync()}
 /* النموذج الفارغ يتبع بنية الرحلة: أسماء البنود وعدد الرفقاء وأدوارهم فقط. لا اسم رفيق ولا مبلغ ولا وجهة ولا موعد */
 const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],
  shell=o=>{const f=o.f.map(x=>x[0]).filter(n=>n.length>1);return{v:2,n:o.f.length,x:items(o).map(x=>f.some(n=>x[0].includes(n))?'بند آخر':x[0]),r:o.f.map(x=>f.some(n=>(x[3]||'').includes(n))?'':x[3]||'')}},
@@ -385,10 +389,71 @@ function flow(){tick0=0;const y=Math.max(0,scrollY),k=Math.min(1,y/90),m=calm()?
 function seat(){hd.style.setProperty('--k','0');document.documentElement.style.setProperty('--hh',hd.offsetHeight+28+'px');flow();if(seat.p!==innerWidth){seat.p=innerWidth;if($('#fg'))plan()}}
 addEventListener('scroll',()=>{tick0=tick0||requestAnimationFrame(flow)},{passive:true});new ResizeObserver(()=>{const w=innerWidth;if(w!==seat.w){seat.w=w;seat()}}).observe(document.documentElement);document.fonts&&document.fonts.ready.then(seat);
 /* التنقل بين الصفحتين بسجل المتصفح، فيعمل زر الرجوع والسحب. الرجوع لا يعيد رابطًا أقدم من آخر تعديل */
+/* ===== المزامنة بين الرفقاء =====
+   كل حقل له وقت آخر تعديل، فيغلب الأحدث. والمبالغ عدّادات: لكل جهاز مجموع ما أضافه، فتُجمع الدفعات المتزامنة ولا تمحو إحداها الأخرى، ولا تتكرر ولو وصلت مرتين.
+   الأساس: المبالغ في البيانات المشفّرة الأصلية (V0). ولا يصل إلى الخادم إلا نص مشفّر */
+let V0=null,net='',rev=-1,busy=false,again=false,stm;
+const NET={u:'https://gxfwohbddytnpxbyrzvq.supabase.co/rest/v1/rpc/',k:'sb_publishable_whjjwsoh09dtbodo0QrGlA_JCs4yFjJ',r:'trip-c3a461964d9f'};
+const DEV=(()=>{let d=get('qatta-dev');if(!/^[a-z0-9]{6}$/.test(d||'')){d=[...crypto.getRandomValues(new Uint8Array(6))].map(v=>(v%36).toString(36)).join('');put('qatta-dev',d)}return d})();
+const js=v=>JSON.stringify(v)??'',keyed=L=>{const c={};return L.map(k=>{c[k]=(c[k]||0)+1;return c[k]>1?k+'~'+c[k]:k})},fks=o=>keyed(o.f.map(x=>x[2])),xks=o=>keyed(items(o).map(x=>x[0]));
+function regs(o){const R={title:o.title,date:o.date,from:o.from,target:o.target,sym:o.sym,rate:o.rate},F=fks(o),X=xks(o);
+ F.forEach((k,i)=>{R['f/'+k]=1;R['n/'+k]=o.f[i][0];R['r/'+k]=o.f[i][3]||''});X.forEach((k,i)=>{R['x/'+k]=1;R['p/'+k]=items(o)[i][1]});
+ Object.entries(o.pt||{}).forEach(([k,v])=>R['t/'+k]=v);if(o.last)R.last=[F[o.last[0]],o.last[1],o.last[2]];return R}
+function cash(o){const K={};fks(o).forEach((k,i)=>K['f/'+k]=o.f[i][1]);xks(o).forEach((k,i)=>K['x/'+k]=items(o)[i][2]);return K}
+const base=k=>V0?cash(V0)[k]||0:0,total=(c,k)=>Object.values(c||{}).reduce((a,d)=>a+(d[k]?d[k][0]:0),base(k)),
+ union=(...L)=>[...new Set(L.flatMap(o=>Object.keys(o||{})))];
+/* يبني البيانات من الحقول والمبالغ، بترتيب معلوم */
+function build(R,K,of,ox,at,m,c){const F=[...new Set(of)].filter(k=>R['f/'+k]),X=[...new Set(ox)].filter(k=>R['x/'+k]),o={title:R.title,date:R.date,from:R.from,target:R.target,sym:R.sym,rate:R.rate,at,
+  f:F.map(k=>[R['n/'+k],amt(K['f/'+k]||0),k.split('~')[0],R['r/'+k]||'']),x:X.map(k=>[k.split('~')[0],amt(R['p/'+k]||0),amt(K['x/'+k]||0)]),pt:{},m,c};
+ if(js(o.x)===js(DEFX))delete o.x;Object.keys(R).forEach(k=>{if(k.startsWith('t/')&&R[k])o.pt[k.slice(2)]=R[k]});if(R.last&&F.includes(R.last[0]))o.last=[F.indexOf(R.last[0]),R.last[1],R.last[2]];return clean(o)}
+/* تعديل في هذا الجهاز: يُختم وقت كل حقل تغيّر، ويُضاف فرق المبلغ إلى عدّاد الجهاز */
+function stamp(was,now,at){if(!was.m)return now;const A=regs(was),B=regs(now),m={...was.m},c=structuredClone(was.c||{}),K=cash(now),mine=c[DEV]=c[DEV]||{};
+ union(A,B).forEach(k=>{if(js(A[k])!==js(B[k]))m[k]=Math.max(at,(m[k]||0)+1)});
+ Object.keys(K).forEach(k=>{const d=K[k]-total(was.c,k);if(d&&K[k]!==amt(total(was.c,k))){const e=mine[k]||[0,0];mine[k]=[e[0]+d,e[1]+1]}});
+ if(!Object.keys(mine).length)delete c[DEV];return{...now,at,m,c}}
+/* التراجع يعكس تعديل هذا الجهاز وحده، ويُبقي ما وصل بعده من غيره */
+function revert(was,done){const at=Math.max(Date.now(),S.at+1),A=regs(was),B=regs(done),R=regs(S),K=cash(S),a=cash(was),b=cash(done);
+ union(A,B).forEach(k=>{if(js(A[k])!==js(B[k])){if(A[k]===undefined)delete R[k];else R[k]=A[k]}});
+ union(a,b).forEach(k=>{const d=(b[k]||0)-(a[k]||0);if(d||!(k in K))K[k]=(k in K?K[k]:b[k]||0)-d});
+ const n=build(R,K,[...fks(was),...fks(S)],[...xks(was),...xks(S)],at);return n?stamp(S,n,at):S}
+function merge(a,b){const A=regs(a),B=regs(b),p=a.m||{},q=b.m||{},R={},m={},c={},K={};
+ union(A,B,p,q).forEach(k=>{const s=p[k]||0,t=q[k]||0,v=s>t?A[k]:t>s?B[k]:js(A[k])>=js(B[k])?A[k]:B[k];if(v!==undefined)R[k]=v;if(s||t)m[k]=Math.max(s,t)});
+ union(a.c,b.c).forEach(d=>{const x=(a.c||{})[d]||{},y=(b.c||{})[d]||{};c[d]={};union(x,y).forEach(k=>{const e=x[k],g=y[k];c[d][k]=!g?e:!e?g:e[1]>g[1]||e[1]===g[1]&&e[0]>=g[0]?e:g})});
+ union(R).forEach(k=>{if(k[1]==='/'&&(k[0]==='f'||k[0]==='x'))K[k]=total(c,k)});
+ const[n,o]=a.at>b.at||a.at===b.at&&js(regs(a))>=js(regs(b))?[a,b]:[b,a];return build(R,K,[...fks(n),...fks(o)],[...xks(n),...xks(o)],Math.max(a.at,b.at),m,c)||a}
+/* نسخة سبقت المزامنة لا تعرف مصدر أرقامها: يؤخذ الأعلى لا المجموع، حتى لا تُحتسب دفعة مرتين */
+function adopt(old,R){const A=regs(old),B=regs(V0),m={},L={},had=(R.c||{}).L||{},K=cash(old);union(A,B).forEach(k=>{if(js(A[k])!==js(B[k])&&(k!=='from'))m[k]=old.at||1});
+ Object.keys(K).forEach(k=>{const r=total(R.c,k),cut=Object.entries(R.c||{}).some(([d,e])=>d!=='L'&&e[k]&&e[k][0]<0),d=cut?0:r===base(k)?K[k]-r:Math.max(0,K[k]-r);if(d)L[k]=[(had[k]?had[k][0]:0)+d,1]});
+ return merge({...old,m,c:Object.keys(L).length?{L}:{}},R)}
+const join=(a,b)=>a.m&&b.m?merge(a,b):a.m?adopt(b,a):adopt(a,b);
+const canon=o=>{const s=v=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().map(k=>[k,s(v[k])]):v;return js([s(regs(o)),fks(o),xks(o),s(o.m||{}),s(o.c||{}),o.at])},look=o=>js([full(o),o.last||0,o.pt||0]);
+async function rpc(f,b){const x=new AbortController(),t=setTimeout(()=>x.abort(),12000);try{const r=await fetch(NET.u+f,{method:'POST',headers:{apikey:NET.k,'content-type':'application/json'},body:JSON.stringify(b),cache:'no-store',signal:x.signal});if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+const pass=async()=>b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(lock+'|qatta-sync'))));
+const forms=()=>document.querySelector('dialog[open]:not(#ld,#op)');
+function wire(v){const was=net;net=v;$('#ns').hidden=demo||!v;$('#ns').textContent=v==='ok'?'متزامن مع الرفقاء':'لا اتصال الآن. تُحفظ تعديلاتك هنا وتُزامن عند عودته.';if(was!==v&&!forms())draw()}
+/* دورة واحدة: يجلب، يدمج، ويرسل إن كان في هذا الجهاز جديد. وإن سبقه غيره أعاد الدمج */
+async function sync(){if(demo||!lock||!V0)return;if(busy){again=true;return}busy=true;const id=turn,k=lock,live=()=>id===turn&&k===lock&&!demo;let done=false;
+ try{const T=await pass();let r=await rpc('qatta_pull',{p_room:NET.r,p_token:T,p_rev:S.m?rev:-1});
+  for(let n=0;n<6&&live();n++){if(forms()){clearTimeout(stm);stm=setTimeout(sync,1500);return}
+   let R=null;if(r.body){R=await unseal(r.body,k);if(!R)throw'body';if(!live())return;if(forms()){clearTimeout(stm);stm=setTimeout(sync,1500);return}}
+   if(R||!S.m){const from=S,N=join(S,R||{...V0,m:{},c:{}}),fresh=other?join(other,N):N;other=null;
+    if(canon(fresh)!==canon(from)){const seen=look(fresh)!==look(from),got=cashUp(from,fresh);S=fresh;keep();if(seen){draw();fill();if(got&&$('#toast').hidden)toast('وصل تحديث من الرفقاء')}}}
+   if(R&&canon(S)===canon(R)||!R&&mark===canon(S)&&r.rev===rev){rev=r.rev;mark=canon(S);done=true;break}
+   const o=S,body=await cipher(o,k);if(!live())return;r=await rpc('qatta_push',{p_room:NET.r,p_token:T,p_rev:r.rev,p_body:body,p_shape:js(shell(o))});
+   if(r.ok){rev=r.rev;mark=canon(o);if(canon(S)===mark){done=true;break}r={rev,body:null}}}
+  if(!live())return;if(!done)throw'busy';if(sent!==S.at){sent=S.at;put('qatta-sent',S.at)}wire('ok')}
+ catch(e){if(live())wire('off')}
+ finally{busy=false;if(again){again=false;setTimeout(sync,50)}}}
+let mark='';const cashUp=(a,b)=>js(cash(a))!==js(cash(b));
+/* النموذج الفارغ يتبع آخر بنية نشرها الرفقاء، على أي جهاز */
+async function outline(){try{const t=await rpc('qatta_shape',{p_room:NET.r});if(!t||!fit(JSON.parse(t))||t===get('qatta-shape'))return;put('qatta-shape',t);if(demo&&!eg&&!S.at&&!forms()&&js(S)===mould){S=model();mould=js(S);draw();fill()}}catch{}}
+let mould='';
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventListener('online',()=>sync());addEventListener('pageshow',e=>{if(e.persisted)sync()});setInterval(()=>{if(!document.hidden)sync()},20000);
+
 let kept=null,y0=0;function view(v,quiet){const b=document.body,was=b.classList.contains('vx');b.classList.toggle('vx',!!v);if(was===!!v)return;seat();scrollTo(0,v?0:y0);if(!quiet)$(v?'#vt':'#gx').focus({preventScroll:true})}
 $('#gx').onclick=()=>{y0=scrollY;history.replaceState({q:0},'');history.pushState({q:1},'');view(1)};$('#vb').onclick=()=>history.back();
 onpopstate=e=>{document.querySelectorAll('dialog[open]:not(#ld,#op)').forEach(d=>d.close());view(e.state&&e.state.q);if(!e.state)return;if(lock&&!demo&&sealed.t)try{history.replaceState(e.state,'','#e='+sealed.t)}catch{}kept=location.hash};
-function boot(){view(history.state&&history.state.q,1);sent=+get('qatta-sent')||0;turn++;other=null;$('#toast').hidden=true;try{lock=sessionStorage.getItem('qatta-k')}catch{lock=null}if(lock){enter();return}S=model();demo=true;eg=false;draw();fill();gate()}
+function boot(){net='';$('#ns').hidden=true;view(history.state&&history.state.q,1);sent=+get('qatta-sent')||0;turn++;other=null;$('#toast').hidden=true;try{lock=sessionStorage.getItem('qatta-k')}catch{lock=null}if(lock){enter();return}S=model();mould=js(S);demo=true;eg=false;draw();fill();gate();outline()}
 onhashchange=()=>{if(kept!==null&&location.hash===kept){kept=null;return}boot()};boot();
 
 if('serviceWorker'in navigator&&location.protocol==='https:'){const sw=navigator.serviceWorker,had=sw.controller;sw.register('sw.js',{updateViaCache:'none'}).catch(()=>{});/* نسخة أحدث: تُفتح من نفسها ما دام المستخدم على لوحة الرمز ولم يكتب */let once=0;sw.addEventListener('controllerchange',()=>{if(had&&!once++&&$('#ld').open&&!pin.value&&!pin.disabled)location.reload()})}
